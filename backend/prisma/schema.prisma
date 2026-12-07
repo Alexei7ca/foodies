@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @db.VarChar(36)
+  name         String   @db.VarChar(255)
+  email        String   @unique @db.VarChar(255)
+  passwordHash String?  @map("password_hash") @db.VarChar(255)
+  avatar       String?  @db.Text
+  token        String?  @db.Text
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  recipes      Recipe[]
+  testimonials Testimonial[]
+  favorites    UserFavorite[]
+  followers    UserFollower[] @relation("UserFollowers")
+  following    UserFollower[] @relation("UserFollowing")
+
+  @@map("users")
+}
+
+model Category {
+  id      String   @id @db.VarChar(36)
+  name    String   @unique @db.VarChar(100)
+  recipes Recipe[]
+
+  @@map("categories")
+}
+
+model Area {
+  id      String   @id @db.VarChar(36)
+  name    String   @unique @db.VarChar(255)
+  recipes Recipe[]
+
+  @@map("areas")
+}
+
+model Ingredient {
+  id          String  @id @db.VarChar(36)
+  name        String  @db.VarChar(255)
+  description String? @db.Text
+  img         String? @db.Text
+
+  recipeIngredients RecipeIngredient[]
+
+  @@index([name])
+  @@map("ingredients")
+}
+
+model Testimonial {
+  id          String   @id @db.VarChar(36)
+  ownerId     String   @map("owner_id") @db.VarChar(36)
+  testimonial String   @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@map("testimonials")
+}
+
+model Recipe {
+  id           String   @id @db.VarChar(36)
+  title        String   @db.VarChar(255)
+  categoryId   String   @map("category_id") @db.VarChar(36)
+  areaId       String   @map("area_id") @db.VarChar(36)
+  instructions String   @db.Text
+  description  String   @db.Text
+  thumb        String?  @db.Text
+  preview      String?  @db.Text
+  time         Int?
+  ownerId      String   @map("owner_id") @db.VarChar(36)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  category          Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  area              Area               @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  owner             User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  recipeIngredients RecipeIngredient[]
+  favoritedBy       UserFavorite[]
+
+  @@index([categoryId])
+  @@index([areaId])
+  @@index([ownerId])
+  @@index([createdAt])
+  @@map("recipes")
+}
+
+model RecipeIngredient {
+  recipeId     String @map("recipe_id") @db.VarChar(36)
+  ingredientId String @map("ingredient_id") @db.VarChar(36)
+  measure      String @db.VarChar(100)
+
+  recipe     Recipe     @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient Ingredient @relation(fields: [ingredientId], references: [id], onDelete: Restrict)
+
+  @@id([recipeId, ingredientId])
+  @@index([ingredientId])
+  @@map("recipe_ingredients")
+}
+
+model UserFavorite {
+  userId    String   @map("user_id") @db.VarChar(36)
+  recipeId  String   @map("recipe_id") @db.VarChar(36)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipe Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, recipeId])
+  @@index([recipeId])
+  @@map("user_favorites")
+}
+
+model UserFollower {
+  followerId  String   @map("follower_id") @db.VarChar(36)
+  followingId String   @map("following_id") @db.VarChar(36)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  follower  User @relation("UserFollowing", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("UserFollowers", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followingId])
+  @@index([followingId])
+  @@map("user_followers")
+}
