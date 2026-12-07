@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="icon-arrow-up-right" viewBox="0 0 18 18" fill="none">
+    <path
+      d="M5.25 12.75L12.75 5.25M12.75 5.25H6M12.75 5.25V12"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </symbol>
+  <symbol id="icon-heart" viewBox="0 0 18 18" fill="none">
+    <path
+      d="M15.63 3.457a4.125 4.125 0 0 0-5.835 0L9 4.252l-.795-.795a4.126 4.126 0 1 0-5.835 5.835l.795.795L9 15.922l5.835-5.835.795-.795a4.125 4.125 0 0 0 0-5.835Z"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24" fill="none">
+    <path
+      d="M18 6L6 18M6 6L18 18"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </symbol>
+  <symbol id="icon-menu" viewBox="0 0 28 28" fill="none">
+    <path
+      d="M3.5 14H24.5M3.5 7H24.5M3.5 21H24.5"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </symbol>
+  <symbol id="icon-chevron-down" viewBox="0 0 18 18" fill="none">
+    <path
+      d="M4.5 6.75L9 11.25L13.5 6.75"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </symbol>
+</svg>

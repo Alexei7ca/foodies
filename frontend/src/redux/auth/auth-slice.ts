@@ -1,0 +1,91 @@
+import { createSlice } from '@reduxjs/toolkit';
+import { AuthUser } from '../../types/api.types';
+import { tokenStorage } from '../../utils/token-storage';
+import { loginUser, logoutUser, registerUser } from './auth-operations';
+
+export interface AuthState {
+  user: AuthUser | null;
+  token: string | null;
+  isLoggedIn: boolean;
+  isLoading: boolean;
+  error: string | null;
+}
+
+const initialToken = tokenStorage.get();
+
+const initialState: AuthState = {
+  user: null,
+  token: initialToken,
+  isLoggedIn: Boolean(initialToken),
+  isLoading: false,
+  error: null,
+};
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {
+    clearAuthError(state) {
+      state.error = null;
+    },
+    resetAuthState(state) {
+      state.user = null;
+      state.token = null;
+      state.isLoggedIn = false;
+      state.isLoading = false;
+      state.error = null;
+      tokenStorage.clear();
+    },
+  },
+  extraReducers: (builder) => {
+    builder
+      .addCase(registerUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(registerUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload.user;
+        state.token = action.payload.token;
+        state.isLoggedIn = true;
+      })
+      .addCase(registerUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload ?? 'Registration failed';
+      })
+      .addCase(loginUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(loginUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload.user;
+        state.token = action.payload.token;
+        state.isLoggedIn = true;
+      })
+      .addCase(loginUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload ?? 'Sign in failed';
+      })
+      .addCase(logoutUser.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(logoutUser.fulfilled, (state) => {
+        state.user = null;
+        state.token = null;
+        state.isLoggedIn = false;
+        state.isLoading = false;
+        state.error = null;
+      })
+      .addCase(logoutUser.rejected, (state) => {
+        state.user = null;
+        state.token = null;
+        state.isLoggedIn = false;
+        state.isLoading = false;
+        state.error = null;
+      });
+  },
+});
+
+export const { clearAuthError, resetAuthState } = authSlice.actions;
+export const authReducer = authSlice.reducer;
