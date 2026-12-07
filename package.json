@@ -1,0 +1,27 @@
+{
+  "name": "foodies",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Foodies fullstack recipe sharing platform (TypeScript, React, Node.js, PostgreSQL)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "typecheck:backend": "npm run typecheck --workspace=backend",
+    "lint:backend": "npm run lint --workspace=backend",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run db:migrate --workspace=backend",
+    "db:seed": "npm run db:seed --workspace=backend",
+    "db:studio": "npm run db:studio --workspace=backend",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@foodies/frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Foodies React + Vite + TypeScript frontend (scaffolded in task F-03)",
+  "scripts": {
+    "dev": "echo \"Frontend scaffold pending task F-03\"",
+    "build": "echo \"Frontend scaffold pending task F-03\""
+  }
+}
