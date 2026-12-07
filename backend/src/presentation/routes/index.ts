@@ -1,20 +1,27 @@
 import { Router } from 'express';
 import { AppContainer } from '../../config/container';
+import { createAuthRouter } from './auth.routes';
+import {
+  createAreasRouter,
+  createCategoriesRouter,
+  createIngredientsRouter,
+  createTestimonialsRouter,
+} from './catalog.routes';
 import { createHealthRouter } from './health.routes';
 
 export function createApiRouter(container: AppContainer): Router {
   const router = Router();
 
   router.use('/health', createHealthRouter(container.controllers.health));
+  router.use('/auth', createAuthRouter(container.controllers.auth, container.middlewares.auth));
+  router.use('/categories', createCategoriesRouter(container.controllers.catalog));
+  router.use('/areas', createAreasRouter(container.controllers.catalog));
+  router.use('/ingredients', createIngredientsRouter(container.controllers.catalog));
+  router.use('/testimonials', createTestimonialsRouter(container.controllers.catalog));
 
-  // Feature modules (Phase 1):
-  // router.use('/auth', createAuthRouter(container.controllers.auth));
-  // router.use('/users', createUserRouter(container.controllers.user));
-  // router.use('/categories', createCategoryRouter(container.controllers.catalog));
-  // router.use('/areas', createAreaRouter(container.controllers.catalog));
-  // router.use('/ingredients', createIngredientRouter(container.controllers.catalog));
-  // router.use('/testimonials', createTestimonialRouter(container.controllers.catalog));
-  // router.use('/recipes', createRecipeRouter(container.controllers.recipe));
+  // Upcoming Phase 1 modules (team backlog):
+  // router.use('/users', createUserRouter(container.controllers.user, container.middlewares.auth));
+  // router.use('/recipes', createRecipeRouter(container.controllers.recipe, container.middlewares.auth));
 
   return router;
 }
