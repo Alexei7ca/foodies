@@ -3,9 +3,9 @@ import { AnyZodObject, ZodError } from 'zod';
 import { BadRequestError } from '../../domain/errors/app-error';
 
 export function validateRequest(schema: AnyZodObject) {
-  return (req: Request, _res: Response, next: NextFunction): void => {
+  return (req: Request, res: Response, next: NextFunction): void => {
     try {
-      schema.parse({
+      res.locals.validated = schema.parse({
         body: req.body,
         query: req.query,
         params: req.params,

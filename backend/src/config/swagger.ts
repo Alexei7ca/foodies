@@ -1,5 +1,8 @@
 import path from 'node:path';
 import swaggerJsdoc from 'swagger-jsdoc';
+import { openApiPaths } from './openapi';
+
+const routesDir = path.resolve(__dirname, '../presentation/routes');
 
 const swaggerOptions: swaggerJsdoc.Options = {
   definition: {
@@ -35,10 +38,9 @@ const swaggerOptions: swaggerJsdoc.Options = {
       },
     },
   },
-  apis: [
-    path.resolve(__dirname, '../presentation/routes/*.ts'),
-    path.resolve(__dirname, '../presentation/routes/*.js'),
-  ],
+  apis: [`${routesDir}/*.ts`, `${routesDir}/*.js`],
 };
 
-export const swaggerSpec = swaggerJsdoc(swaggerOptions);
+const jsdocSpec = swaggerJsdoc(swaggerOptions) as { paths: Record<string, unknown> };
+
+export const swaggerSpec = { ...jsdocSpec, paths: { ...jsdocSpec.paths, ...openApiPaths } };
