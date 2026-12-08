@@ -7,6 +7,7 @@ import Nav from '../nav';
 import UserBar from '../user-bar';
 import AuthBar from '../auth-bar';
 import css from './header.module.css';
+import { Icon } from '../../icon/icon.tsx';
 
 interface UserData {
   id: string;
@@ -69,14 +70,7 @@ const Header = ({
               aria-label="Open navigation menu"
               aria-expanded={isMobileMenuOpen}
             >
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path
-                  d="M3.5 7H24.5M3.5 14H24.5M3.5 21H24.5"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <Icon name="icon-burger" width={28} height={28} />
             </button>
           )}
         </div>
@@ -97,14 +91,7 @@ const Header = ({
                 onClick={() => setIsMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
               >
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <path
-                    d="M21 7L7 21M7 7L21 21"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <Icon name="icon-cross" width={28} height={28} />
               </button>
             </div>
 

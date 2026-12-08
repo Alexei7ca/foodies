@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import clsx from 'clsx';
 import css from './user-bar.module.css';
+import { Icon } from '../../icon/icon.tsx';
 
 interface UserBarProps {
   user: {
@@ -56,21 +57,12 @@ const UserBar = ({ user, onOpenLogout }: UserBarProps) => {
 
         <span className={css.name}>{user.name}</span>
 
-        <svg
+        <Icon
+          name="icon-chevron-down"
+          width={18}
+          height={18}
           className={clsx(css.chevron, isOpen && css.chevronRotated)}
-          width="18"
-          height="18"
-          viewBox="0 0 18 18"
-          fill="none"
-        >
-          <path
-            d="M4.5 6.75L9 11.25L13.5 6.75"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        />
       </button>
 
       {isOpen && (
@@ -94,15 +86,7 @@ const UserBar = ({ user, onOpenLogout }: UserBarProps) => {
             }}
           >
             Log out
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              <path
-                d="M5.25 12.75L12.75 5.25M12.75 5.25H6M12.75 5.25V12"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Icon name="icon-arrow-up-right" width={18} height={18} />
           </button>
         </div>
       )}
