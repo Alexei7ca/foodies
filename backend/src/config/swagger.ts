@@ -1,6 +1,6 @@
 import path from 'node:path';
 import swaggerJsdoc from 'swagger-jsdoc';
-import { openApiPaths } from './openapi';
+import { openApiPaths } from './openapi/openapi-paths';
 
 const routesDir = path.resolve(__dirname, '../presentation/routes');
 
@@ -33,6 +33,18 @@ const swaggerOptions: swaggerJsdoc.Options = {
             status: { type: 'string', example: 'error' },
             code: { type: 'string', example: 'BAD_REQUEST' },
             message: { type: 'string', example: 'Validation failed' },
+            details: {
+              type: 'array',
+              description: 'Present only on validation errors',
+              items: {
+                type: 'object',
+                required: ['path', 'message'],
+                properties: {
+                  path: { type: 'string', example: 'body.title' },
+                  message: { type: 'string', example: 'Required' },
+                },
+              },
+            },
           },
         },
       },

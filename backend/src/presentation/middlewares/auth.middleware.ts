@@ -26,3 +26,26 @@ export function createAuthMiddleware(
     }
   };
 }
+
+export function createOptionalAuthMiddleware(
+  authenticateTokenUseCase: AuthenticateTokenUseCase,
+): RequestHandler {
+  const authenticate = createAuthMiddleware(authenticateTokenUseCase);
+
+  return (req: Request, res: Response, next: NextFunction): void => {
+    if (!req.headers.authorization) {
+      next();
+      return;
+    }
+
+    void authenticate(req, res, (error?: unknown) => {
+      if (error instanceof UnauthorizedError) {
+        req.user = undefined;
+        next();
+        return;
+      }
+
+      next(error);
+    });
+  };
+}

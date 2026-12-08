@@ -12,4 +12,5 @@ export interface UploadMediaResult {
 export interface StorageService {
   uploadImage(input: UploadMediaInput): Promise<UploadMediaResult>;
   deleteImage(publicId: string): Promise<void>;
+  isManagedImageUrl(url: string, publicId: string): boolean;
 }

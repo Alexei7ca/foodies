@@ -45,4 +45,24 @@ export class PrismaCatalogRepository implements CatalogRepository {
       testimonial: record.testimonial,
     }));
   }
+
+  async categoryExists(id: string): Promise<boolean> {
+    const count = await this.prisma.category.count({ where: { id } });
+    return count > 0;
+  }
+
+  async areaExists(id: string): Promise<boolean> {
+    const count = await this.prisma.area.count({ where: { id } });
+    return count > 0;
+  }
+
+  async findMissingIngredientIds(ids: string[]): Promise<string[]> {
+    const found = await this.prisma.ingredient.findMany({
+      where: { id: { in: ids } },
+      select: { id: true },
+    });
+    const foundIds = new Set(found.map((ingredient) => ingredient.id));
+
+    return ids.filter((id) => !foundIds.has(id));
+  }
 }
