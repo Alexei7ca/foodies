@@ -1,1 +1,69 @@
-module.css
+.footer {
+  padding-top: 40px;
+  padding-bottom: 16px;
+  background-color: var(--color-white);
+  color: var(--color-main);
+
+  @media screen and (min-width: 768px) {
+    padding-top: 60px;
+    padding-bottom: 32px;
+  }
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 40px;
+}
+
+.networkList {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.networkLink {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-gray);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-main);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  @media screen and (min-width: 768px) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.networkLink:hover,
+.networkLink:focus-visible {
+  background-color: var(--color-main);
+  color: var(--color-white);
+  border-color: var(--color-main);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 40px;
+  background-color: var(--color-gray);
+}
+
+.copyright {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--color-dark);
+
+  @media screen and (min-width: 768px) {
+    font-size: 16px;
+  }
+}
