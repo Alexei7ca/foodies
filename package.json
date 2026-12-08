@@ -16,6 +16,8 @@
     "typecheck:frontend": "npm run typecheck --workspace=frontend",
     "lint:backend": "npm run lint --workspace=backend",
     "lint:frontend": "npm run lint --workspace=frontend",
+    "test:backend": "npm run test --workspace=backend",
+    "test:backend:integration": "npm run test:integration --workspace=backend",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
     "db:migrate": "npm run db:migrate --workspace=backend",
