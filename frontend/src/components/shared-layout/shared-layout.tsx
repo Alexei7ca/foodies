@@ -1,25 +1,46 @@
-import { Suspense } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Suspense, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Loader } from '../loader/loader';
+import Header from './header';
+import Footer from './footer';
+
+import css from './shared-layout.module.css';
 
 export function SharedLayout() {
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const { pathname } = useLocation();
+  const isHomePage = pathname === '/';
+
+  const user = {
+    id: '1',
+    name: 'Victoria',
+    avatar: '',
+  };
+
+  const handleOpenSignIn = () => '';
+  const handleOpenSignUp = () => '';
+  const handleOpenLogout = () => {
+    setIsAuthenticated(false);
+  };
+
   return (
-    <div>
-      <header className="container" style={{ paddingBlock: '20px' }}>
-        <nav aria-label="Primary navigation">
-          <Link to="/" style={{ fontWeight: 800, fontSize: '24px' }}>
-            foodies
-          </Link>
-        </nav>
-      </header>
+    <div className={css.wrapper}>
+      <Header
+        variant={isHomePage ? 'dark' : 'light'}
+        isAuthenticated={isAuthenticated}
+        user={user}
+        onOpenSignIn={handleOpenSignIn}
+        onOpenSignUp={handleOpenSignUp}
+        onOpenLogout={handleOpenLogout}
+      />
+
       <main>
         <Suspense fallback={<Loader />}>
           <Outlet />
         </Suspense>
       </main>
-      <footer className="container" style={{ paddingBlock: '32px' }}>
-        <p>@2024, Foodies. All rights reserved</p>
-      </footer>
+
+      <Footer />
     </div>
   );
 }

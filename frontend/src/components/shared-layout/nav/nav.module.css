@@ -1,0 +1,43 @@
+.list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobileList {
+  flex-direction: column;
+  gap: 22px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  transition:
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.link:hover {
+  opacity: var(--hover-opacity);
+}
+
+.mobileLink {
+  font-size: 14px;
+  padding: 14px 34px;
+}
+
+.dark.active {
+  border: 1px solid var(--color-white);
+}
+
+.light.active {
+  border: 1px solid var(--color-main);
+}
