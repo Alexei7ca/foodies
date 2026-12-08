@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Select from 'react-select';
+
 import clsx from 'clsx';
 import toast from 'react-hot-toast';
 import { catalogApi } from '../../services/catalog.api';
@@ -12,6 +12,7 @@ import RecipeCard from '../recipe-card';
 import Pagination from '../pagination';
 import css from './recipes.module.css';
 import SubTitle from '../sub-title';
+import CustomSelect from '../custom-select';
 
 interface RecipesProps {
   categoryId: string;
@@ -91,9 +92,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
 
       <div className={css.layout}>
         <aside className={css.filters}>
-          <Select<SelectOption>
-            className={css.selectWrapper}
-            classNamePrefix="foodies-select"
+          <CustomSelect
             placeholder="Ingredients"
             options={filterOptions.ingredients}
             value={ingredient}
@@ -101,12 +100,9 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
               setIngredient(opt);
               setPage(1);
             }}
-            isClearable
           />
 
-          <Select<SelectOption>
-            className={css.selectWrapper}
-            classNamePrefix="foodies-select"
+          <CustomSelect
             placeholder="Area"
             options={filterOptions.areas}
             value={area}
@@ -114,7 +110,6 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
               setArea(opt);
               setPage(1);
             }}
-            isClearable
           />
         </aside>
 
