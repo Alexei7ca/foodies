@@ -1,0 +1,26 @@
+.logo {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  transition: opacity 0.2s ease;
+
+  @media screen and (min-width: var(--container-max-width)) {
+    font-size: 24px;
+    line-height: 1.17;
+  }
+}
+
+.logo:hover,
+.logo:focus-visible {
+  opacity: var(--hover-opacity);
+}
+
+.light {
+  color: var(--color-white);
+}
+
+.dark {
+  color: var(--color-main);
+}

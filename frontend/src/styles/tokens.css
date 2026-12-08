@@ -33,6 +33,9 @@
   --radius-pill: 9999px;
   --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
+  /* Hover*/
+  --hover-opacity: 0.8;
+
   /* Breakpoints Reference:
    * Mobile: fluid 320px -> adaptive 375px
    * Tablet: 768px

@@ -1,0 +1,39 @@
+.authBar {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-white);
+  border-radius: 30px;
+}
+
+.signInBtn,
+.signUpBtn {
+  padding: 10px 16px;
+  border-radius: 30px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-main);
+  background-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+
+  @media screen and (min-width: 768px) {
+    padding: 14px 28px;
+  }
+}
+
+.signInBtn:not(.active):hover,
+.signUpBtn:not(.active):hover {
+  opacity: var(--hover-opacity);
+}
+
+.active {
+  background-color: var(--color-main);
+  color: var(--color-white);
+  border-color: var(--color-gray);
+}
