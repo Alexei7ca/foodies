@@ -1,0 +1,36 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 32px;
+
+  @media screen and (min-width: 768px) {
+    margin-top: 60px;
+  }
+}
+
+.pageBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-main);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.pageBtn:hover {
+  border-color: rgba(5, 5, 5, 0.2);
+}
+
+.active {
+  border-color: var(--color-main);
+  font-weight: 700;
+}

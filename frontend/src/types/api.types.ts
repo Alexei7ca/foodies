@@ -55,3 +55,34 @@ export interface ApiErrorResponse {
   message: string;
   details?: Array<{ path: string; message: string }>;
 }
+
+export interface RecipeOwner {
+  id: string;
+  name: string;
+  avatar?: string | null;
+}
+
+export interface RecipeItem {
+  id: string;
+  title: string;
+  description: string;
+  thumb: string;
+  owner: RecipeOwner;
+  isFavorite?: boolean;
+}
+
+export interface RecipesResponse {
+  recipes: RecipeItem[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export interface GetRecipesParams {
+  category?: string;
+  ingredient?: string;
+  area?: string;
+  page?: number;
+  limit?: number;
+}

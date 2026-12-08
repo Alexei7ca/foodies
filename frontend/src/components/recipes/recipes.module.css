@@ -1,0 +1,205 @@
+.wrapper {
+  padding-block: 64px;
+
+  @media screen and(min-width: 768px) {
+    padding-block: 100px;
+  }
+
+  @media screen and(min-width: 1440px) {
+    padding-block: 120px;
+  }
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-main);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  @media screen and (min-width: 768px) {
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+}
+
+.backBtn svg {
+  transition: transform 0.25s ease;
+}
+
+.backBtn:hover,
+.backBtn:focus-visible {
+  opacity: var(--hover-opacity);
+}
+
+.backBtn:hover svg,
+.backBtn:focus-visible svg {
+  transform: translateX(-4px);
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  @media screen and (min-width: 1440px) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 40px;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+
+  @media screen and (min-width: 768px) {
+    flex-direction: row;
+  }
+
+  @media screen and (min-width: 1440px) {
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 330px;
+  }
+}
+
+.content {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media screen and (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 20px;
+  }
+
+  @media screen and (min-width: 1440px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.empty {
+  padding: 40px 0;
+  text-align: center;
+  color: rgba(5, 5, 5, 0.8);
+  font-size: 16px;
+}
+
+.selectWrapper {
+  width: 100%;
+}
+
+.selectWrapper :global(.foodies-select__control) {
+  min-height: 48px;
+  padding: 0 10px 0 14px;
+  border: 1px solid rgba(5, 5, 5, 0.12);
+  border-radius: 30px;
+  background-color: var(--color-white);
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+
+  @media screen and (min-width: 768px) {
+    min-height: 56px;
+  }
+}
+
+.selectWrapper :global(.foodies-select__control:hover),
+.selectWrapper :global(.foodies-select__control--is-focused) {
+  border-color: var(--color-main);
+  box-shadow: none;
+}
+
+.selectWrapper :global(.foodies-select__placeholder) {
+  color: rgba(5, 5, 5, 0.6);
+  font-size: 14px;
+  font-weight: 500;
+
+  @media screen and (min-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.selectWrapper :global(.foodies-select__single-value),
+.selectWrapper :global(.foodies-select__input-container) {
+  color: var(--color-main);
+  font-size: 14px;
+  font-weight: 500;
+
+  @media screen and (min-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.selectWrapper :global(.foodies-select__indicator-separator) {
+  display: none;
+}
+
+.selectWrapper :global(.foodies-select__dropdown-indicator),
+.selectWrapper :global(.foodies-select__clear-indicator) {
+  color: var(--color-main);
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.selectWrapper :global(.foodies-select__control--menu-is-open .foodies-select__dropdown-indicator) {
+  transform: rotate(180deg);
+}
+
+.selectWrapper :global(.foodies-select__menu) {
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid rgba(5, 5, 5, 0.12);
+  border-radius: 15px;
+  background-color: var(--color-white);
+  box-shadow: 0 4px 16px rgba(5, 5, 5, 0.08);
+  z-index: 10;
+}
+
+.selectWrapper :global(.foodies-select__menu-list) {
+  max-height: 240px;
+}
+
+.selectWrapper :global(.foodies-select__option) {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--color-main);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  @media screen and (min-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.selectWrapper :global(.foodies-select__option--is-focused) {
+  background-color: rgba(5, 5, 5, 0.06);
+}
+
+.selectWrapper :global(.foodies-select__option--is-selected) {
+  background-color: var(--color-main);
+  color: var(--color-white);
+}
