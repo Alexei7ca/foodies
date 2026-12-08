@@ -1,18 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-
 import clsx from 'clsx';
 import toast from 'react-hot-toast';
 import { catalogApi } from '../../services/catalog.api';
 import { RecipeItem } from '../../types/api.types';
 import SectionTitle from '../section-title';
+import SubTitle from '../sub-title';
 import { Loader } from '../loader/loader';
 import { Icon } from '../icon/icon';
 import RecipeCard from '../recipe-card';
 import Pagination from '../pagination';
-import css from './recipes.module.css';
-import SubTitle from '../sub-title';
 import CustomSelect from '../custom-select';
+import css from './recipes.module.css';
+import { useAppSelector } from '../../hooks/redux-hooks.ts';
+import {
+  selectAreaOptions,
+  selectCategories,
+  selectIngredientOptions,
+} from '../../redux/catalog/catalog-selectors.ts';
 
 interface RecipesProps {
   categoryId: string;
@@ -25,10 +30,13 @@ interface SelectOption {
   label: string;
 }
 
-const toOptions = (items: { id: string; name: string }[]): SelectOption[] =>
-  items.map(({ id, name }) => ({ value: id, label: name }));
-
 const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
+  const navigate = useNavigate();
+
+  const categories = useAppSelector(selectCategories);
+  const ingredientOptions = useAppSelector(selectIngredientOptions);
+  const areaOptions = useAppSelector(selectAreaOptions);
+
   const [recipes, setRecipes] = useState<RecipeItem[]>([]);
   const [ingredient, setIngredient] = useState<SelectOption | null>(null);
   const [area, setArea] = useState<SelectOption | null>(null);
@@ -36,23 +44,12 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
   const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [filterOptions, setFilterOptions] = useState<{
-    ingredients: SelectOption[];
-    areas: SelectOption[];
-  }>({ ingredients: [], areas: [] });
+  const resolvedCategoryName = useMemo(() => {
+    if (categoryName) return categoryName;
+    if (categoryId === 'all') return 'All categories';
 
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    Promise.all([catalogApi.getIngredients(), catalogApi.getAreas()])
-      .then(([ingredients, areas]) =>
-        setFilterOptions({
-          ingredients: toOptions(ingredients),
-          areas: toOptions(areas),
-        }),
-      )
-      .catch(() => toast.error('Failed to load filters'));
-  }, []);
+    return categories.find((cat) => cat.id === categoryId)?.name || 'Recipes';
+  }, [categoryId, categoryName, categories]);
 
   useEffect(() => {
     const fetchRecipes = async () => {
@@ -60,7 +57,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
         setIsLoading(true);
 
         const data = await catalogApi.getRecipes({
-          category: categoryId,
+          category: categoryId === 'all' ? undefined : categoryId,
           ingredient: ingredient?.value,
           area: area?.value,
           page,
@@ -70,7 +67,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
         setRecipes(data.recipes);
         setTotalPages(data.totalPages || 1);
       } catch {
-        toast.error('Failed to fetch recipes, showing mock data');
+        toast.error('Failed to fetch recipes');
         setTotalPages(1);
       } finally {
         setIsLoading(false);
@@ -87,14 +84,14 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
         <span>BACK</span>
       </button>
 
-      <SectionTitle text={categoryName || 'Recipes'} />
+      <SectionTitle text={resolvedCategoryName} />
       <SubTitle text="Go on a taste journey, where every sip is a sophisticated creative chord, and every dessert is an expression of the most refined gastronomic desires." />
 
       <div className={css.layout}>
         <aside className={css.filters}>
           <CustomSelect
             placeholder="Ingredients"
-            options={filterOptions.ingredients}
+            options={ingredientOptions}
             value={ingredient}
             onChange={(opt) => {
               setIngredient(opt);
@@ -104,7 +101,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
 
           <CustomSelect
             placeholder="Area"
-            options={filterOptions.areas}
+            options={areaOptions}
             value={area}
             onChange={(opt) => {
               setArea(opt);

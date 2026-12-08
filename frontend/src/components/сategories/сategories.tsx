@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import clsx from 'clsx';
-import toast from 'react-hot-toast';
-import { catalogApi } from '../../services/catalog.api';
-import { CategoryItem } from '../../types/api.types';
 import SectionTitle from '../section-title';
 import { Loader } from '../loader/loader';
 import CategoryCard from '../category-card';
 import SubTitle from '../sub-title';
 import css from './сategories.module.css';
+import { useAppSelector } from '../../hooks/redux-hooks.ts';
+import { selectCatalogLoading, selectCategories } from '../../redux/catalog/catalog-selectors.ts';
 
 interface CategoriesProps {
   onSelectCategory: (id: string) => void;
@@ -52,36 +51,23 @@ const CATEGORY_ORDER: Record<string, number> = {
 const INITIAL_VISIBLE_COUNT = 11;
 
 const Categories = ({ onSelectCategory }: CategoriesProps) => {
-  const [categories, setCategories] = useState<CategoryItem[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const categories = useAppSelector(selectCategories);
+  const isLoading = useAppSelector(selectCatalogLoading);
 
-  useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        setIsLoading(true);
-        const items = await catalogApi.getCategories();
+  const sortedCategories = useMemo(
+    () =>
+      [...categories].sort((a, b) => {
+        const orderA = CATEGORY_ORDER[a.name.toLowerCase()] ?? Number.MAX_SAFE_INTEGER;
+        const orderB = CATEGORY_ORDER[b.name.toLowerCase()] ?? Number.MAX_SAFE_INTEGER;
+        return orderA - orderB;
+      }),
+    [categories],
+  );
 
-        if (items.length > 0) {
-          const sorted = [...items].sort((a, b) => {
-            const orderA = CATEGORY_ORDER[a.name.toLowerCase()] ?? Number.MAX_SAFE_INTEGER;
-            const orderB = CATEGORY_ORDER[b.name.toLowerCase()] ?? Number.MAX_SAFE_INTEGER;
-            return orderA - orderB;
-          });
-
-          setCategories(sorted);
-        }
-      } catch {
-        toast.error('Failed to fetch categories');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchCategories();
-  }, []);
-
-  const visibleCategories = showAll ? categories : categories.slice(0, INITIAL_VISIBLE_COUNT);
+  const visibleCategories = showAll
+    ? sortedCategories
+    : sortedCategories.slice(0, INITIAL_VISIBLE_COUNT);
 
   return (
     <section className={clsx('container', css.wrapper)}>
