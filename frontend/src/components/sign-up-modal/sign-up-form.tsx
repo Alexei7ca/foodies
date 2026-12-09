@@ -154,7 +154,7 @@ export function SignUpForm({ onSwitchToSignIn }: SignUpFormProps) {
           Sign up
         </button>
         <p className={styles.switch}>
-          Already have an account?{' '}
+          I already have an account?{' '}
           <button type="button" className={styles.switchLink} onClick={onSwitchToSignIn}>
             Sign in
           </button>
