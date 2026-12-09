@@ -1,15 +1,26 @@
-import { NextFunction, Request, Response } from 'express';
-import { AnyZodObject, ZodError } from 'zod';
+import { NextFunction, Request, RequestHandler, Response } from 'express';
+import { AnyZodObject, z, ZodError } from 'zod';
 import { BadRequestError } from '../../domain/errors/app-error';
 
-export function validateRequest(schema: AnyZodObject) {
-  return (req: Request, res: Response, next: NextFunction): void => {
+export interface RequestValidator<T extends AnyZodObject> {
+  schema: T;
+  middleware: RequestHandler;
+  read(req: Request): z.output<T>;
+}
+
+export function createRequestValidator<T extends AnyZodObject>(schema: T): RequestValidator<T> {
+  const validated = new WeakMap<Request, z.output<T>>();
+
+  const middleware = (req: Request, _res: Response, next: NextFunction): void => {
     try {
-      res.locals.validated = schema.parse({
-        body: req.body,
-        query: req.query,
-        params: req.params,
-      });
+      validated.set(
+        req,
+        schema.parse({
+          body: req.body,
+          query: req.query,
+          params: req.params,
+        }),
+      );
       next();
     } catch (error) {
       if (error instanceof ZodError) {
@@ -23,4 +34,20 @@ export function validateRequest(schema: AnyZodObject) {
       next(error);
     }
   };
+
+  const read = (req: Request): z.output<T> => {
+    const input = validated.get(req);
+
+    if (input === undefined) {
+      throw new Error('Request input was read before validation');
+    }
+
+    return input;
+  };
+
+  return { schema, middleware, read };
+}
+
+export function validateRequest(schema: AnyZodObject): RequestHandler {
+  return createRequestValidator(schema).middleware;
 }

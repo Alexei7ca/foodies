@@ -27,6 +27,7 @@ export interface RecipeEntity {
   owner?: RecipeAuthorSummary;
   ingredients?: RecipeIngredientItem[];
   favoritesCount?: number;
+  isFavorite?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }

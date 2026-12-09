@@ -5,7 +5,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['src/**/*.ts', 'prisma/seed.ts'],
+    files: ['src/**/*.ts', 'prisma/seed.ts', 'tests/**/*.ts'],
     rules: {
       'no-console': 'error',
       '@typescript-eslint/no-unused-vars': [

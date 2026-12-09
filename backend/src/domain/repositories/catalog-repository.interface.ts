@@ -10,4 +10,7 @@ export interface CatalogRepository {
   findAllAreas(): Promise<AreaEntity[]>;
   findAllIngredients(): Promise<IngredientEntity[]>;
   findAllTestimonials(): Promise<TestimonialEntity[]>;
+  categoryExists(id: string): Promise<boolean>;
+  areaExists(id: string): Promise<boolean>;
+  findMissingIngredientIds(ids: string[]): Promise<string[]>;
 }
