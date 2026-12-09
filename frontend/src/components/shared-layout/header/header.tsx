@@ -9,16 +9,16 @@ import AuthBar from '../auth-bar';
 import css from './header.module.css';
 import { Icon } from '../../icon/icon.tsx';
 
-interface UserData {
+export interface UserData {
   id: string;
   name: string;
-  avatar?: string;
+  avatar?: string | null;
 }
 
 interface HeaderProps {
   variant?: 'dark' | 'light';
   isAuthenticated: boolean;
-  user?: UserData;
+  user?: UserData | null;
   onOpenSignIn: () => void;
   onOpenSignUp: () => void;
   onOpenLogout: () => void;
