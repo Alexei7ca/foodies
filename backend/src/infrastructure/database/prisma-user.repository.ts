@@ -56,4 +56,9 @@ export class PrismaUserRepository implements UserRepository {
       followingCount,
     };
   }
+
+  async existsById(id: string): Promise<boolean> {
+    const user = await this.prisma.user.findUnique({ where: { id }, select: { id: true } });
+    return user !== null;
+  }
 }
