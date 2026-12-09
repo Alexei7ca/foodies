@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import clsx from 'clsx';
 
+import { useBodyScrollLock } from '../../../hooks/use-body-scroll-lock';
 import Logo from '../../logo';
 import Nav from '../nav';
 import UserBar from '../user-bar';
@@ -19,19 +20,9 @@ interface HeaderProps {
   variant?: 'dark' | 'light';
   isAuthenticated: boolean;
   user?: UserData | null;
-  onOpenSignIn: () => void;
-  onOpenSignUp: () => void;
-  onOpenLogout: () => void;
 }
 
-const Header = ({
-  variant = 'light',
-  isAuthenticated,
-  user,
-  onOpenSignIn,
-  onOpenSignUp,
-  onOpenLogout,
-}: HeaderProps) => {
+const Header = ({ variant = 'light', isAuthenticated, user }: HeaderProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { pathname } = useLocation();
 
@@ -39,12 +30,7 @@ const Header = ({
     setIsMobileMenuOpen(false);
   }, [pathname]);
 
-  useEffect(() => {
-    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isMobileMenuOpen]);
+  useBodyScrollLock(isMobileMenuOpen);
 
   return (
     <header className={clsx(css.header, css[variant])}>
@@ -57,9 +43,9 @@ const Header = ({
 
         <div className={css.rightGroup}>
           {isAuthenticated && user ? (
-            <UserBar user={user} onOpenLogout={onOpenLogout} />
+            <UserBar user={user} />
           ) : (
-            <AuthBar onOpenSignIn={onOpenSignIn} onOpenSignUp={onOpenSignUp} />
+            <AuthBar />
           )}
 
           {isAuthenticated && (
@@ -91,7 +77,7 @@ const Header = ({
                 onClick={() => setIsMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
               >
-                <Icon name="icon-cross" width={28} height={28} />
+                <Icon name="icon-close" width={28} height={28} />
               </button>
             </div>
 
