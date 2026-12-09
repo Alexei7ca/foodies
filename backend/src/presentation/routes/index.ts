@@ -9,6 +9,7 @@ import {
 } from './catalog.routes';
 import { createHealthRouter } from './health.routes';
 import { createRecipeRouter } from './recipe.routes';
+import { createUserRouter } from './user.routes';
 
 export function createApiRouter(container: AppContainer): Router {
   const router = Router();
@@ -30,7 +31,13 @@ export function createApiRouter(container: AppContainer): Router {
   );
 
   // Upcoming Phase 1 modules (team backlog):
-  // router.use('/users', createUserRouter(container.controllers.user, container.middlewares.auth));
+  router.use(
+    '/users',
+    createUserRouter({
+      userController: container.controllers.user,
+      authMiddleware: container.middlewares.auth,
+    }),
+  );
 
   return router;
 }
