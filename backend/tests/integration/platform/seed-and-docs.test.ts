@@ -83,6 +83,9 @@ describe('GET /api/docs.json', () => {
     ['/recipes/users/{userId}', ['get']],
     ['/recipes/{id}', ['get', 'delete']],
     ['/recipes/{id}/favorites', ['post', 'delete']],
+    ['/users/{userId}/followers', ['get']],
+    ['/users/following', ['get']],
+    ['/users/{userId}/follow', ['post', 'delete']],
   ];
 
   it.each(expectedOperations)('documents %s', async (docPath, methods) => {

@@ -6,6 +6,7 @@ import { AuthenticateTokenUseCase } from '../../../src/application/use-cases/aut
 import { AppError, UnauthorizedError } from '../../../src/domain/errors/app-error';
 import { UserRepository } from '../../../src/domain/repositories/user-repository.interface';
 import { createOptionalAuthMiddleware } from '../../../src/presentation/middlewares/auth.middleware';
+import { createUserRepositoryFake } from '../support/recipe-fakes';
 
 const USER = {
   id: 'aaaaaaaaaaaaaaaaaaaaaaaa',
@@ -19,14 +20,8 @@ const USER = {
 };
 
 function buildApp(findById: UserRepository['findById']): Application {
-  const users: UserRepository = {
-    findById,
-    findByEmail: vi.fn<UserRepository['findByEmail']>(),
-    create: vi.fn<UserRepository['create']>(),
-    updateToken: vi.fn<UserRepository['updateToken']>(),
-    updateAvatar: vi.fn<UserRepository['updateAvatar']>(),
-    getProfileStats: vi.fn<UserRepository['getProfileStats']>(),
-  };
+  const users = createUserRepositoryFake();
+  users.findById.mockImplementation(findById);
   const tokens: TokenService = {
     sign: () => 'unused',
     verify: (token) => {
