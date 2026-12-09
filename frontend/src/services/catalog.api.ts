@@ -1,6 +1,7 @@
 import {
   AreaItem,
   CategoryItem,
+  FavoriteResponse,
   GetRecipesParams,
   IngredientItem,
   ListResponse,
@@ -35,5 +36,14 @@ export const catalogApi = {
   async getTestimonials(): Promise<TestimonialItem[]> {
     const { data } = await apiClient.get<ListResponse<TestimonialItem>>('/testimonials');
     return data.items;
+  },
+
+  async addToFavorites(id: string): Promise<FavoriteResponse> {
+    const { data } = await apiClient.post<FavoriteResponse>(`/recipes/${id}/favorites`);
+    return data;
+  },
+
+  async removeFromFavorites(id: string): Promise<void> {
+    await apiClient.delete(`/recipes/${id}/favorites`);
   },
 };

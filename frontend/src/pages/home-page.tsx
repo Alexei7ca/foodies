@@ -10,6 +10,7 @@ import {
   fetchIngredients,
   fetchTestimonials,
 } from '../redux/catalog/catalog-operations.ts';
+import Testimonials from '../components/testimonials';
 
 export default function HomePage() {
   const dispatch = useAppDispatch();
@@ -46,6 +47,8 @@ export default function HomePage() {
       ) : (
         <Categories onSelectCategory={handleSelectCategory} />
       )}
+
+      <Testimonials />
     </>
   );
 }

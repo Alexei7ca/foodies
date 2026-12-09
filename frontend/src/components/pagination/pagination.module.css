@@ -27,7 +27,7 @@
 }
 
 .pageBtn:hover {
-  border-color: rgba(5, 5, 5, 0.2);
+  border-color: var(--color-gray);
 }
 
 .active {

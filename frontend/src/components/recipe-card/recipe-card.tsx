@@ -21,7 +21,7 @@ const RecipeCard = ({
   return (
     <article className={css.card}>
       <Link to={`/recipe/${id}`} className={css.imageWrapper}>
-        <img src={thumb} alt={title} className={css.image} loading="lazy" />
+        {thumb && <img src={thumb} alt={title} className={css.image} loading="lazy" />}
       </Link>
 
       <div className={css.content}>

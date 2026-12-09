@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react';
 import clsx from 'clsx';
 import SectionTitle from '../section-title';
-import { Loader } from '../loader/loader';
 import CategoryCard from '../category-card';
 import SubTitle from '../sub-title';
 import css from './сategories.module.css';
 import { useAppSelector } from '../../hooks/redux-hooks.ts';
-import { selectCatalogLoading, selectCategories } from '../../redux/catalog/catalog-selectors.ts';
+import { selectCategories } from '../../redux/catalog/catalog-selectors.ts';
 
 interface CategoriesProps {
   onSelectCategory: (id: string) => void;
@@ -53,7 +52,6 @@ const INITIAL_VISIBLE_COUNT = 11;
 const Categories = ({ onSelectCategory }: CategoriesProps) => {
   const [showAll, setShowAll] = useState(false);
   const categories = useAppSelector(selectCategories);
-  const isLoading = useAppSelector(selectCatalogLoading);
 
   const sortedCategories = useMemo(
     () =>
@@ -74,34 +72,26 @@ const Categories = ({ onSelectCategory }: CategoriesProps) => {
       <SectionTitle text="categories" />
       <SubTitle text="Discover a limitless world of culinary possibilities and enjoy exquisite recipes that combine taste, style and the warm atmosphere of the kitchen." />
 
-      {isLoading ? (
-        <Loader />
-      ) : (
-        <ul className={css.grid}>
-          {visibleCategories.map((category) => (
-            <li key={category.id} className={css.gridItem}>
-              <CategoryCard
-                id={category.id}
-                name={category.name}
-                image={CATEGORY_IMAGES[category.name.toLowerCase()]}
-                onSelect={onSelectCategory}
-              />
-            </li>
-          ))}
+      <ul className={css.grid}>
+        {visibleCategories.map((category) => (
+          <li key={category.id} className={css.gridItem}>
+            <CategoryCard
+              id={category.id}
+              name={category.name}
+              image={CATEGORY_IMAGES[category.name.toLowerCase()]}
+              onSelect={onSelectCategory}
+            />
+          </li>
+        ))}
 
-          {!showAll && categories.length > INITIAL_VISIBLE_COUNT && (
-            <li className={css.gridItem}>
-              <button
-                type="button"
-                className={css.allCategoriesBtn}
-                onClick={() => setShowAll(true)}
-              >
-                ALL CATEGORIES
-              </button>
-            </li>
-          )}
-        </ul>
-      )}
+        {!showAll && categories.length > INITIAL_VISIBLE_COUNT && (
+          <li className={css.gridItem}>
+            <button type="button" className={css.allCategoriesBtn} onClick={() => setShowAll(true)}>
+              ALL CATEGORIES
+            </button>
+          </li>
+        )}
+      </ul>
     </section>
   );
 };

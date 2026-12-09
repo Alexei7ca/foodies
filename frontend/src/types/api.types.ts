@@ -65,14 +65,24 @@ export interface RecipeOwner {
 export interface RecipeItem {
   id: string;
   title: string;
+  categoryId: string;
+  categoryName: string;
+  areaId: string;
+  areaName: string;
+  instructions: string;
   description: string;
-  thumb: string;
+  thumb: string | null;
+  preview: string | null;
+  time: number | null;
+  ownerId: string;
   owner: RecipeOwner;
-  isFavorite?: boolean;
+  isFavorite: boolean;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface RecipesResponse {
-  recipes: RecipeItem[];
+  items: RecipeItem[];
   total: number;
   page: number;
   limit: number;
@@ -85,4 +95,9 @@ export interface GetRecipesParams {
   area?: string;
   page?: number;
   limit?: number;
+}
+
+export interface FavoriteResponse {
+  recipeId: string;
+  isFavorite: boolean;
 }

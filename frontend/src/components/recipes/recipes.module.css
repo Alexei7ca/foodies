@@ -1,11 +1,11 @@
 .wrapper {
   padding-block: 64px;
 
-  @media screen and(min-width: 768px) {
+  @media screen and (min-width: 768px) {
     padding-block: 100px;
   }
 
-  @media screen and(min-width: 1440px) {
+  @media screen and (min-width: 1440px) {
     padding-block: 120px;
   }
 }
@@ -77,25 +77,28 @@
 
 .content {
   flex-grow: 1;
+  min-width: 0;
   width: 100%;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 32px;
+  column-gap: 20px;
 
   @media screen and (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 40px 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
   }
 
   @media screen and (min-width: 1440px) {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+.grid > li {
+  min-width: 0;
 }
 
 .empty {

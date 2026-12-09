@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom';
 import clsx from 'clsx';
 import css from './user-bar.module.css';
 import { Icon } from '../../icon/icon.tsx';
+import { UserData } from '../header/header.tsx';
 
 interface UserBarProps {
-  user: {
-    id: string;
-    name: string;
-    avatar?: string;
-  };
+  user: UserData;
   onOpenLogout: () => void;
 }
 

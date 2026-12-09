@@ -6,7 +6,6 @@ import { catalogApi } from '../../services/catalog.api';
 import { RecipeItem } from '../../types/api.types';
 import SectionTitle from '../section-title';
 import SubTitle from '../sub-title';
-import { Loader } from '../loader/loader';
 import { Icon } from '../icon/icon';
 import RecipeCard from '../recipe-card';
 import Pagination from '../pagination';
@@ -18,6 +17,7 @@ import {
   selectCategories,
   selectIngredientOptions,
 } from '../../redux/catalog/catalog-selectors.ts';
+import { selectIsLoggedIn } from '../../redux/auth/auth-selectors.ts';
 
 interface RecipesProps {
   categoryId: string;
@@ -36,13 +36,13 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
   const categories = useAppSelector(selectCategories);
   const ingredientOptions = useAppSelector(selectIngredientOptions);
   const areaOptions = useAppSelector(selectAreaOptions);
+  const isLoggedIn = useAppSelector(selectIsLoggedIn);
 
   const [recipes, setRecipes] = useState<RecipeItem[]>([]);
   const [ingredient, setIngredient] = useState<SelectOption | null>(null);
   const [area, setArea] = useState<SelectOption | null>(null);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [isLoading, setIsLoading] = useState(false);
 
   const resolvedCategoryName = useMemo(() => {
     if (categoryName) return categoryName;
@@ -54,8 +54,6 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
   useEffect(() => {
     const fetchRecipes = async () => {
       try {
-        setIsLoading(true);
-
         const data = await catalogApi.getRecipes({
           category: categoryId === 'all' ? undefined : categoryId,
           ingredient: ingredient?.value,
@@ -64,18 +62,51 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
           limit: 12,
         });
 
-        setRecipes(data.recipes);
+        setRecipes(data.items);
         setTotalPages(data.totalPages || 1);
       } catch {
         toast.error('Failed to fetch recipes');
         setTotalPages(1);
-      } finally {
-        setIsLoading(false);
       }
     };
 
     fetchRecipes();
   }, [categoryId, ingredient, area, page]);
+
+  const handleToggleFavorite = async (id: string) => {
+    if (!isLoggedIn) {
+      toast.error('Please sign in to add recipes to favorites');
+      return;
+    }
+
+    const targetRecipe = recipes.find((r) => r.id === id);
+    if (!targetRecipe) return;
+
+    const nextState = !targetRecipe.isFavorite;
+
+    setRecipes((prev) =>
+      prev.map((recipe) => (recipe.id === id ? { ...recipe, isFavorite: nextState } : recipe)),
+    );
+
+    try {
+      if (nextState) {
+        const res = await catalogApi.addToFavorites(id);
+
+        setRecipes((prev) =>
+          prev.map((recipe) =>
+            recipe.id === res.recipeId ? { ...recipe, isFavorite: res.isFavorite } : recipe,
+          ),
+        );
+      } else {
+        await catalogApi.removeFromFavorites(id);
+      }
+    } catch {
+      setRecipes((prev) =>
+        prev.map((recipe) => (recipe.id === id ? { ...recipe, isFavorite: !nextState } : recipe)),
+      );
+      toast.error('Failed to update favorites');
+    }
+  };
 
   return (
     <section className={clsx('container', css.wrapper)}>
@@ -111,9 +142,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
         </aside>
 
         <div className={css.content}>
-          {isLoading ? (
-            <Loader />
-          ) : recipes.length > 0 ? (
+          {recipes?.length > 0 ? (
             <>
               <ul className={css.grid}>
                 {recipes.map((recipe) => (
@@ -121,7 +150,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
                     <RecipeCard
                       recipe={recipe}
                       isFavorite={recipe.isFavorite}
-                      onToggleFavorite={(id) => console.log('Toggle favorite:', id)}
+                      onToggleFavorite={(id) => handleToggleFavorite(id)}
                       onAuthorClick={(id) => navigate(`/user/${id}`)}
                     />
                   </li>
