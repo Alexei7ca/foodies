@@ -4,6 +4,7 @@ import { selectAuthLoading } from '../../redux/auth/auth-selectors';
 import { logoutUser } from '../../redux/auth/auth-operations';
 import { Modal } from '../modal/modal';
 import styles from './log-out-modal.module.css';
+import { useNavigate } from 'react-router-dom';
 
 interface LogOutModalProps {
   onClose: () => void;
@@ -12,11 +13,13 @@ interface LogOutModalProps {
 export function LogOutModal({ onClose }: LogOutModalProps) {
   const dispatch = useAppDispatch();
   const isLoading = useAppSelector(selectAuthLoading);
+  const navigate = useNavigate();
   const titleId = useId();
 
   const handleConfirm = async () => {
     await dispatch(logoutUser());
     onClose();
+    navigate('/');
   };
 
   return (
