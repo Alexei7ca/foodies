@@ -1,5 +1,7 @@
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { useAppSelector } from '../../hooks/redux-hooks';
+import { selectAuthUser, selectIsLoggedIn } from '../../redux/auth/auth-selectors';
 import { Loader } from '../loader/loader';
 import Header from './header';
 import Footer from './footer';
@@ -7,31 +9,17 @@ import Footer from './footer';
 import css from './shared-layout.module.css';
 
 export function SharedLayout() {
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const isLoggedIn = useAppSelector(selectIsLoggedIn);
+  const user = useAppSelector(selectAuthUser);
   const { pathname } = useLocation();
   const isHomePage = pathname === '/';
-
-  const user = {
-    id: '1',
-    name: 'Victoria',
-    avatar: '',
-  };
-
-  const handleOpenSignIn = () => '';
-  const handleOpenSignUp = () => '';
-  const handleOpenLogout = () => {
-    setIsAuthenticated(false);
-  };
 
   return (
     <div className={css.wrapper}>
       <Header
         variant={isHomePage ? 'dark' : 'light'}
-        isAuthenticated={isAuthenticated}
-        user={user}
-        onOpenSignIn={handleOpenSignIn}
-        onOpenSignUp={handleOpenSignUp}
-        onOpenLogout={handleOpenLogout}
+        isAuthenticated={isLoggedIn}
+        user={user ?? undefined}
       />
 
       <main>

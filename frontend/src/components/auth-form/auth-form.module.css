@@ -1,0 +1,159 @@
+.title {
+  align-self: flex-start;
+  margin: 0;
+  font-size: var(--modal-title-size);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--modal-title-line);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--color-main);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-main);
+  font-family: inherit;
+  font-size: var(--modal-text-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--modal-text-line);
+  letter-spacing: -0.02em;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-gray);
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.passwordControl {
+  position: relative;
+}
+
+.passwordInput {
+  padding-right: 46px;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--color-main);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.error {
+  margin: 0;
+  padding-left: 14px;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 16px;
+  letter-spacing: -0.02em;
+  color: var(--color-error);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.submit {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background: var(--color-main);
+  color: var(--color-white);
+  font-size: var(--modal-text-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--modal-text-line);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition-base),
+    opacity var(--transition-base);
+}
+
+.submit:not(:disabled):hover {
+  opacity: var(--hover-opacity);
+}
+
+.submit:disabled {
+  background: var(--color-gray);
+  cursor: not-allowed;
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+.switch {
+  margin: 0;
+  font-size: var(--modal-hint-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--modal-hint-line);
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--color-gray);
+}
+
+.switchLink {
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-main);
+}
+
+.switchLink:hover {
+  text-decoration: underline;
+}
+
+.switchLink:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

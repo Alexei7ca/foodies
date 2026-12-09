@@ -1,0 +1,45 @@
+import { useId } from 'react';
+import { useAppDispatch, useAppSelector } from '../../hooks/redux-hooks';
+import { selectAuthLoading } from '../../redux/auth/auth-selectors';
+import { logoutUser } from '../../redux/auth/auth-operations';
+import { Modal } from '../modal/modal';
+import styles from './log-out-modal.module.css';
+
+interface LogOutModalProps {
+  onClose: () => void;
+}
+
+export function LogOutModal({ onClose }: LogOutModalProps) {
+  const dispatch = useAppDispatch();
+  const isLoading = useAppSelector(selectAuthLoading);
+  const titleId = useId();
+
+  const handleConfirm = async () => {
+    await dispatch(logoutUser());
+    onClose();
+  };
+
+  return (
+    <Modal onClose={onClose} titleId={titleId} closeLabel="Close log out dialog">
+      <h2 id={titleId} className={styles.title}>
+        Log out
+      </h2>
+
+      <p className={styles.text}>Are you sure you want to log out?</p>
+
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={styles.confirm}
+          onClick={handleConfirm}
+          disabled={isLoading}
+        >
+          Log out
+        </button>
+        <button type="button" className={styles.cancel} onClick={onClose}>
+          Cancel
+        </button>
+      </div>
+    </Modal>
+  );
+}
