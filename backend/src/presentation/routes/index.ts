@@ -8,6 +8,7 @@ import {
   createTestimonialsRouter,
 } from './catalog.routes';
 import { createHealthRouter } from './health.routes';
+import { createRecipeRouter } from './recipe.routes';
 
 export function createApiRouter(container: AppContainer): Router {
   const router = Router();
@@ -18,10 +19,18 @@ export function createApiRouter(container: AppContainer): Router {
   router.use('/areas', createAreasRouter(container.controllers.catalog));
   router.use('/ingredients', createIngredientsRouter(container.controllers.catalog));
   router.use('/testimonials', createTestimonialsRouter(container.controllers.catalog));
+  router.use(
+    '/recipes',
+    createRecipeRouter({
+      recipeController: container.controllers.recipe,
+      favoriteController: container.controllers.favorite,
+      authMiddleware: container.middlewares.auth,
+      optionalAuthMiddleware: container.middlewares.optionalAuth,
+    }),
+  );
 
   // Upcoming Phase 1 modules (team backlog):
   // router.use('/users', createUserRouter(container.controllers.user, container.middlewares.auth));
-  // router.use('/recipes', createRecipeRouter(container.controllers.recipe, container.middlewares.auth));
 
   return router;
 }

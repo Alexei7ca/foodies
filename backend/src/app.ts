@@ -3,16 +3,15 @@ import express, { Application } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import swaggerUi from 'swagger-ui-express';
-import { createContainer } from './config/container';
+import { AppContainer, createContainer } from './config/container';
 import { ENV } from './config/env';
 import { swaggerSpec } from './config/swagger';
 import { errorHandlerMiddleware } from './presentation/middlewares/error-handler.middleware';
 import { notFoundMiddleware } from './presentation/middlewares/not-found.middleware';
 import { createApiRouter } from './presentation/routes';
 
-export function createApp(): Application {
+export function createApp(container: AppContainer = createContainer()): Application {
   const app = express();
-  const container = createContainer();
 
   const allowedOrigins = ENV.CORS_ORIGIN.split(',').map((origin) => origin.trim());
 
