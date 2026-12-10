@@ -1,7 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { AuthUser } from '../../types/api.types';
 import { tokenStorage } from '../../utils/token-storage';
-import { loginUser, logoutUser, registerUser } from './auth-operations';
+import { fetchCurrentUser, loginUser, logoutUser, registerUser } from './auth-operations';
+import { updateAvatar } from '../profile/profile-operations';
 
 export interface AuthState {
   user: AuthUser | null;
@@ -83,6 +84,12 @@ const authSlice = createSlice({
         state.isLoggedIn = false;
         state.isLoading = false;
         state.error = null;
+      })
+      .addCase(fetchCurrentUser.fulfilled, (state, action) => {
+        state.user = action.payload;
+      })
+      .addCase(updateAvatar.fulfilled, (state, action) => {
+        if (state.user) state.user.avatar = action.payload.avatar;
       });
   },
 });

@@ -1,21 +1,23 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { authApi } from '../../services/auth.api';
-import { AuthResponse, LoginPayload, RegisterPayload } from '../../types/api.types';
+import { usersApi } from '../../services/users.service';
+import { AuthResponse, AuthUser, LoginPayload, RegisterPayload } from '../../types/api.types';
 import { extractApiErrorMessage } from '../../utils/error-message';
 import { tokenStorage } from '../../utils/token-storage';
 
-export const registerUser = createAsyncThunk<AuthResponse, RegisterPayload, { rejectValue: string }>(
-  'auth/register',
-  async (payload, { rejectWithValue }) => {
-    try {
-      const response = await authApi.register(payload);
-      tokenStorage.set(response.token);
-      return response;
-    } catch (error) {
-      return rejectWithValue(extractApiErrorMessage(error, 'Registration failed'));
-    }
-  },
-);
+export const registerUser = createAsyncThunk<
+  AuthResponse,
+  RegisterPayload,
+  { rejectValue: string }
+>('auth/register', async (payload, { rejectWithValue }) => {
+  try {
+    const response = await authApi.register(payload);
+    tokenStorage.set(response.token);
+    return response;
+  } catch (error) {
+    return rejectWithValue(extractApiErrorMessage(error, 'Registration failed'));
+  }
+});
 
 export const loginUser = createAsyncThunk<AuthResponse, LoginPayload, { rejectValue: string }>(
   'auth/login',
@@ -38,3 +40,15 @@ export const logoutUser = createAsyncThunk<void, void>('auth/logout', async () =
     tokenStorage.clear();
   }
 });
+
+export const fetchCurrentUser = createAsyncThunk<AuthUser, void, { rejectValue: string }>(
+  'auth/fetchCurrentUser',
+  async (_, { rejectWithValue }) => {
+    try {
+      const { id, name, email, avatar } = await usersApi.getCurrent();
+      return { id, name, email, avatar };
+    } catch (error) {
+      return rejectWithValue(extractApiErrorMessage(error, 'Failed to load current user'));
+    }
+  },
+);
