@@ -19,7 +19,7 @@ export interface UserData {
 interface HeaderProps {
   variant?: 'dark' | 'light';
   isAuthenticated: boolean;
-  user?: UserData | null;
+  user?: UserData;
 }
 
 const Header = ({ variant = 'light', isAuthenticated, user }: HeaderProps) => {
