@@ -45,7 +45,6 @@
   border-radius: var(--radius-lg);
   background-color: var(--color-dark);
   color: var(--color-white);
-  stroke: currentColor;
   cursor: pointer;
   transition: opacity var(--transition-base);
 
@@ -59,6 +58,21 @@
 .upload:hover,
 .upload:disabled {
   opacity: var(--hover-opacity);
+}
+
+.upload:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+.uploadIcon {
+  width: 12px;
+  height: 12px;
+
+  @media screen and (min-width: 768px) {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .fileInput {
