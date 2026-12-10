@@ -3,9 +3,11 @@ import { FollowListItem } from '../../../src/domain/entities/follow.entity';
 import { FollowerRepository } from '../../../src/domain/repositories/follower-repository.interface';
 import { PaginatedResult } from '../../../src/domain/types/pagination';
 
-export const FOLLOWER_ID = 'aaaaaaaaaaaaaaaaaaaaaaaa';
-export const TARGET_ID = 'bbbbbbbbbbbbbbbbbbbbbbbb';
-export const OTHER_USER_ID = 'cccccccccccccccccccccccc';
+// 24-character hex ids required by the shared `hexId` request validator.
+const hexId = (char: string): string => char.repeat(24);
+
+export const FOLLOWER_ID = hexId('a');
+export const TARGET_ID = hexId('b');
 
 export function buildFollowListItem(overrides: Partial<FollowListItem> = {}): FollowListItem {
   return {
