@@ -1,6 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { MainTitle } from '../components/main-title/main-title';
-import { PathInfo } from '../components/path-info';
+import { MainTitle, PathInfo } from '../components/ui';
 
 export default function UserPage() {
   const { id } = useParams<{ id: string }>();
