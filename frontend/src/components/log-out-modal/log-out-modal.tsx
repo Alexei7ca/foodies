@@ -25,7 +25,7 @@ export function LogOutModal({ onClose }: LogOutModalProps) {
   return (
     <Modal onClose={onClose} titleId={titleId} closeLabel="Close log out dialog">
       <h2 id={titleId} className={styles.title}>
-        Log out
+        Are you logging out?
       </h2>
 
       <p className={styles.text}>You can always log back in any time.</p>

@@ -1,10 +1,11 @@
 .title {
-  align-self: flex-start;
+  align-self: stretch;
   margin: 0;
   font-size: var(--modal-title-size);
   font-weight: var(--font-weight-extrabold);
   line-height: var(--modal-title-line);
   letter-spacing: -0.02em;
+  text-align: center;
   text-transform: uppercase;
   color: var(--color-main);
 }
