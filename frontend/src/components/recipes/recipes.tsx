@@ -4,8 +4,7 @@ import clsx from 'clsx';
 import toast from 'react-hot-toast';
 import { catalogApi } from '../../services/catalog.api';
 import { RecipeItem } from '../../types/api.types';
-import SectionTitle from '../section-title';
-import SubTitle from '../sub-title';
+import { SectionTitle, SubTitle } from '../ui';
 import { Icon } from '../icon/icon';
 import RecipeCard from '../recipe-card';
 import Pagination from '../pagination';
@@ -110,14 +109,16 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
 
   return (
     <section className={clsx('container', css.wrapper)}>
-      <button type="button" className={css.backBtn} onClick={onBack}>
-        <Icon name="arrow-up-right" width={16} height={16} />
-        <span>BACK</span>
-      </button>
 
-      <SectionTitle text={resolvedCategoryName} />
-      <SubTitle text="Go on a taste journey, where every sip is a sophisticated creative chord, and every dessert is an expression of the most refined gastronomic desires." />
-
+      <div className={css.sectionHeader}>
+        <button type="button" className={css.backBtn} onClick={onBack}>
+          <Icon name="icon-arrow-up-right" width={16} height={16} />
+          <span>BACK</span>
+        </button>
+        <SectionTitle>{resolvedCategoryName}</SectionTitle>
+      <SubTitle>
+        {"Go on a taste journey, where every sip is a sophisticated creative chord, and every dessert is an expression of the most refined gastronomic desires."} </SubTitle>
+      </div>
       <div className={css.layout}>
         <aside className={css.filters}>
           <CustomSelect
