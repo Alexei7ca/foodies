@@ -4,6 +4,7 @@ import { RecipeEntity } from '../../../src/domain/entities/recipe.entity';
 import { CatalogRepository } from '../../../src/domain/repositories/catalog-repository.interface';
 import { FavoriteRepository } from '../../../src/domain/repositories/favorite-repository.interface';
 import { RecipeRepository } from '../../../src/domain/repositories/recipe-repository.interface';
+import { UserRepository } from '../../../src/domain/repositories/user-repository.interface';
 
 export const OWNER_ID = 'aaaaaaaaaaaaaaaaaaaaaaaa';
 export const OTHER_USER_ID = 'bbbbbbbbbbbbbbbbbbbbbbbb';
@@ -59,6 +60,18 @@ export function createFavoriteRepositoryFake(): Mocked<FavoriteRepository> {
     add: vi.fn<FavoriteRepository['add']>(),
     remove: vi.fn<FavoriteRepository['remove']>(),
     findRecipes: vi.fn<FavoriteRepository['findRecipes']>(),
+  };
+}
+
+export function createUserRepositoryFake(): Mocked<UserRepository> {
+  return {
+    findById: vi.fn<UserRepository['findById']>(),
+    findByEmail: vi.fn<UserRepository['findByEmail']>(),
+    create: vi.fn<UserRepository['create']>(),
+    updateToken: vi.fn<UserRepository['updateToken']>(),
+    updateAvatar: vi.fn<UserRepository['updateAvatar']>(),
+    getProfileStats: vi.fn<UserRepository['getProfileStats']>(),
+    existsById: vi.fn<UserRepository['existsById']>(),
   };
 }
 

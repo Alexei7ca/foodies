@@ -53,6 +53,14 @@ export class RecipeNotFoundError extends NotFoundError {
   }
 }
 
+export const USER_NOT_FOUND_MESSAGE = 'User not found';
+
+export class UserNotFoundError extends NotFoundError {
+  constructor() {
+    super(USER_NOT_FOUND_MESSAGE);
+  }
+}
+
 export class ConflictError extends AppError {
   constructor(message = 'Resource conflict') {
     super(message, 409, 'CONFLICT');
