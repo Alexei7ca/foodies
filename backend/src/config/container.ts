@@ -19,9 +19,14 @@ import { GetPopularRecipesUseCase } from '../application/use-cases/recipe/get-po
 import { GetRecipeByIdUseCase } from '../application/use-cases/recipe/get-recipe-by-id.use-case';
 import { GetRecipesUseCase } from '../application/use-cases/recipe/get-recipes.use-case';
 import { GetUserRecipesUseCase } from '../application/use-cases/recipe/get-user-recipes.use-case';
+import { FollowUserUseCase } from '../application/use-cases/follow/follow-user.use-case';
+import { GetFollowersUseCase } from '../application/use-cases/follow/get-followers.use-case';
+import { GetFollowingUseCase } from '../application/use-cases/follow/get-following.use-case';
+import { UnfollowUserUseCase } from '../application/use-cases/follow/unfollow-user.use-case';
 import { prismaClient } from '../infrastructure/database/prisma-client';
 import { PrismaCatalogRepository } from '../infrastructure/database/prisma-catalog.repository';
 import { PrismaFavoriteRepository } from '../infrastructure/database/prisma-favorite.repository';
+import { PrismaFollowerRepository } from '../infrastructure/database/prisma-follower.repository';
 import { PrismaHealthRepository } from '../infrastructure/database/prisma-health.repository';
 import { PrismaRecipeRepository } from '../infrastructure/database/prisma-recipe.repository';
 import { PrismaUserRepository } from '../infrastructure/database/prisma-user.repository';
@@ -33,6 +38,7 @@ import { CloudinaryStorageService } from '../infrastructure/storage/cloudinary-s
 import { AuthController } from '../presentation/controllers/auth.controller';
 import { CatalogController } from '../presentation/controllers/catalog.controller';
 import { FavoriteController } from '../presentation/controllers/favorite.controller';
+import { UserController } from '../presentation/controllers/user.controller';
 import { HealthController } from '../presentation/controllers/health.controller';
 import { RecipeController } from '../presentation/controllers/recipe.controller';
 import {
@@ -58,6 +64,7 @@ export interface AppContainer {
     catalog: CatalogController;
     recipe: RecipeController;
     favorite: FavoriteController;
+    user: UserController;
   };
 }
 
@@ -72,6 +79,7 @@ export function createContainer(overrides: ContainerOverrides = {}): AppContaine
   const catalogRepository = new PrismaCatalogRepository(prismaClient);
   const recipeRepository = new PrismaRecipeRepository(prismaClient);
   const favoriteRepository = new PrismaFavoriteRepository(prismaClient);
+  const followerRepository = new PrismaFollowerRepository(prismaClient);
 
   const passwordHasher = new BcryptPasswordHasher();
   const tokenService = new JwtTokenService(
@@ -125,6 +133,10 @@ export function createContainer(overrides: ContainerOverrides = {}): AppContaine
   const addFavoriteUseCase = new AddFavoriteUseCase(recipeRepository, favoriteRepository);
   const removeFavoriteUseCase = new RemoveFavoriteUseCase(recipeRepository, favoriteRepository);
   const getFavoriteRecipesUseCase = new GetFavoriteRecipesUseCase(favoriteRepository);
+  const getFollowersUseCase = new GetFollowersUseCase(userRepository, followerRepository);
+  const getFollowingUseCase = new GetFollowingUseCase(userRepository, followerRepository);
+  const followUserUseCase = new FollowUserUseCase(userRepository, followerRepository);
+  const unfollowUserUseCase = new UnfollowUserUseCase(userRepository, followerRepository);
 
   // Presentation middlewares & controllers
   const authMiddleware = createAuthMiddleware(authenticateTokenUseCase);
@@ -144,6 +156,13 @@ export function createContainer(overrides: ContainerOverrides = {}): AppContaine
     getFavoriteRecipesUseCase,
   );
 
+  const followController = new UserController(
+    getFollowersUseCase,
+    getFollowingUseCase,
+    followUserUseCase,
+    unfollowUserUseCase,
+  );
+
   return {
     services: {
       passwordHasher,
@@ -161,6 +180,7 @@ export function createContainer(overrides: ContainerOverrides = {}): AppContaine
       catalog: catalogController,
       recipe: recipeController,
       favorite: favoriteController,
+      user: followController,
     },
   };
 }
