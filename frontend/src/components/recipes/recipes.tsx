@@ -112,7 +112,7 @@ const Recipes = ({ categoryId, categoryName, onBack }: RecipesProps) => {
 
       <div className={css.sectionHeader}>
         <button type="button" className={css.backBtn} onClick={onBack}>
-          <Icon name="icon-arrow-up-right" width={16} height={16} />
+          <Icon name="icon-arrow-left" width={18} height={18} />
           <span>BACK</span>
         </button>
         <SectionTitle>{resolvedCategoryName}</SectionTitle>
