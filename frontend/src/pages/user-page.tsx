@@ -206,7 +206,7 @@ export default function UserPage() {
   }
 
   if (!authUser || !profile || isProfileLoading) {
-    return <Loader />;
+    return <Loader label="Loading profile..." className={`container ${css.pageLoader}`} />;
   }
 
   return (
@@ -249,7 +249,7 @@ export default function UserPage() {
           <TabsList tabs={tabs} activeId={tab.id} onChange={changeTab} />
           <div className={css.list}>
             {isListLoading ? (
-              <Loader />
+              <Loader label="Loading list..." className={css.listLoader} />
             ) : tab.kind === 'recipe' ? (
               <ListItems
                 variant="recipe"
