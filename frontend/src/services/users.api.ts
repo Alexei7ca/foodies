@@ -7,7 +7,7 @@ export interface UsersApi {
   updateAvatar(file: File): Promise<{ avatar: string }>;
 }
 
-export const usersHttpApi: UsersApi = {
+export const usersApi: UsersApi = {
   async getCurrent() {
     const { data } = await apiClient.get<UserProfile>('/users/current');
     return data;

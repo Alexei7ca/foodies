@@ -1,7 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { followApi } from '../../services/follow.api';
-import { usersApi } from '../../services/users.service';
+import { usersApi } from '../../services/users.api';
 import type { UserProfile } from '../../types/user.types';
 import { extractApiErrorMessage } from '../../utils/error-message';
 
