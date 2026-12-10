@@ -1,20 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import clsx from 'clsx';
+import { useAppDispatch } from '../../../hooks/redux-hooks';
+import { openAuthModal } from '../../../redux/ui/ui-slice';
 import css from './user-bar.module.css';
 import { Icon } from '../../icon/icon.tsx';
-import { UserData } from '../header/header.tsx';
+import type { UserData } from '../header/header.tsx';
 
 interface UserBarProps {
   user: UserData;
-  onOpenLogout: () => void;
 }
 
-const UserBar = ({ user, onOpenLogout }: UserBarProps) => {
+const UserBar = ({ user }: UserBarProps) => {
+  const dispatch = useAppDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleClickOutside = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setIsOpen(false);
@@ -31,7 +35,7 @@ const UserBar = ({ user, onOpenLogout }: UserBarProps) => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
+  }, [isOpen]);
 
   const initial = user.name?.trim().charAt(0).toUpperCase() || 'U';
 
@@ -79,7 +83,7 @@ const UserBar = ({ user, onOpenLogout }: UserBarProps) => {
             role="menuitem"
             onClick={() => {
               setIsOpen(false);
-              onOpenLogout();
+              dispatch(openAuthModal('logOut'));
             }}
           >
             Log out

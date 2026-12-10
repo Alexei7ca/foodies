@@ -1,17 +1,18 @@
 import clsx from 'clsx';
 import css from './hero.module.css';
 import { Link } from 'react-router-dom';
+import { MainTitle, SubTitle } from '../ui';
 
 const Hero = () => {
   return (
     <section className={css.hero}>
       <div className={clsx('container', css.heroContainer)}>
-        <h1 className={css.title}>IMPROVE YOUR CULINARY TALENTS</h1>
+        <MainTitle variant={"hero"}>IMPROVE YOUR CULINARY TALENTS</MainTitle>
 
-        <p className={css.subtitle}>
+        <SubTitle variant={"hero"}>
           Amazing recipes for beginners in the world of cooking, enveloping you in the aromas and
           tastes of various cuisines.
-        </p>
+        </SubTitle>
 
         <Link to="/recipe/add" className={css.ctaButton}>
           ADD RECIPE
