@@ -28,12 +28,12 @@ export function RecipePreview({ recipe, onDelete, isDeleting }: RecipePreviewPro
         {onDelete && (
           <button
             type="button"
-            className={css.iconButton}
+            className={css.deleteButton}
             onClick={() => onDelete(recipe.id)}
             disabled={isDeleting}
             aria-label="Delete recipe"
           >
-            <Icon name="icon-delete-default" width={16} height={16} />
+            <Icon name="icon-delete-default" className={css.deleteIcon} />
           </button>
         )}
       </div>

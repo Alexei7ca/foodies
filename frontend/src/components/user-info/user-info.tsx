@@ -2,6 +2,7 @@ import { useRef, type ChangeEvent } from 'react';
 import toast from 'react-hot-toast';
 import type { UserProfile } from '../../types/user.types';
 import { DEFAULT_AVATAR } from '../../utils/default-avatar';
+import { Icon } from '../icon/icon';
 import css from './user-info.module.css';
 
 const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -54,14 +55,7 @@ export function UserInfo({ profile, isOwn, onAvatarSelect, isAvatarUploading }: 
               disabled={isAvatarUploading}
               aria-label="Upload avatar"
             >
-              <svg className={css.uploadIcon} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path
-                  d="M8 2v12M2 8h12"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <Icon name="icon-btn-add" className={css.uploadIcon} />
             </button>
             <input
               ref={inputRef}

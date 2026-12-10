@@ -43,8 +43,8 @@
   padding: 0;
   border: none;
   border-radius: var(--radius-lg);
-  background-color: var(--color-dark);
-  color: var(--color-white);
+  background: none;
+  color: var(--color-dark);
   cursor: pointer;
   transition: opacity var(--transition-base);
 
@@ -66,13 +66,8 @@
 }
 
 .uploadIcon {
-  width: 12px;
-  height: 12px;
-
-  @media screen and (min-width: 768px) {
-    width: 16px;
-    height: 16px;
-  }
+  width: 100%;
+  height: 100%;
 }
 
 .fileInput {
