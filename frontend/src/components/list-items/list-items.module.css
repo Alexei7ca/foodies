@@ -1,0 +1,42 @@
+.empty {
+  max-width: 540px;
+  margin: 0 auto;
+  padding-block: 60px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+
+  @media screen and (min-width: 768px) {
+    padding-block: 100px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.recipes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media screen and (min-width: 768px) {
+    gap: 40px;
+  }
+}
+
+.users {
+  display: flex;
+  flex-direction: column;
+}
+
+.userItem {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--color-gray);
+
+  @media screen and (min-width: 768px) {
+    padding-block: 40px;
+  }
+}
+
+.userItem:first-child {
+  padding-top: 0;
+}
