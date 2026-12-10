@@ -14,6 +14,7 @@ import { selectAuthToken, selectAuthUser } from '../redux/auth/auth-selectors';
 import {
   fetchProfile,
   followUser,
+  type ProfileError,
   unfollowUser,
   updateAvatar,
 } from '../redux/profile/profile-operations';
@@ -31,6 +32,9 @@ import { extractApiErrorMessage } from '../utils/error-message';
 import { getProfileTabs, resolveTab } from '../utils/profile-tabs';
 import css from './user-page.module.css';
 
+const OBJECT_ID = /^[a-f0-9]{24}$/i;
+const PROFILE_TOAST_ID = 'profile-error';
+
 const SUBTITLE =
   'Reveal your culinary art, share your favorite recipe and create gastronomic masterpieces with us.';
 
@@ -47,15 +51,26 @@ export default function UserPage() {
   const isAvatarUploading = useAppSelector(selectAvatarUploading);
   const isFollowPending = useAppSelector(selectFollowPending);
   const [pendingId, setPendingId] = useState<string | null>(null);
+  // A load error that does not redirect (5xx, network); shown with a retry button.
+  const [loadError, setLoadError] = useState<{ id: string; message: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   const authUserId = authUser?.id;
+  const isValidId = OBJECT_ID.test(id);
   const isOwn = authUserId === id;
   const tabs = getProfileTabs(isOwn);
   const tab = resolveTab(searchParams.get('tab'), tabs);
   const page = Math.max(1, Number(searchParams.get('page')) || 1);
 
-  const list = useProfileList({ userId: id, tab, page, isOwn, enabled: Boolean(authUserId) });
-  const { isLoading: isListLoading, reload, updateUser } = list;
+  const list = useProfileList({
+    userId: id,
+    tab,
+    page,
+    isOwn,
+    // Wait for this user's profile, so an unknown id gives one error, not two.
+    enabled: Boolean(authUserId) && profile?.id === id,
+  });
+  const { isLoading: isListLoading, hasError: hasListError, totalPages, reload, updateUser } = list;
   const itemCount = tab.kind === 'recipe' ? list.recipes.length : list.users.length;
 
   // After a reload the auth user is gone (only the token persists): load it first.
@@ -63,31 +78,54 @@ export default function UserPage() {
     if (authUser || !token) return;
     dispatch(fetchCurrentUser())
       .unwrap()
-      .catch((message: string) => {
-        toast.error(message);
+      .catch((error: ProfileError) => {
+        toast.error(error.message, { id: PROFILE_TOAST_ID });
         navigate('/', { replace: true });
       });
   }, [authUser, token, dispatch, navigate]);
 
+  // The backend only accepts 24-char hex ids: anything else is an unknown user.
   useEffect(() => {
-    if (!authUserId || !id) return;
+    if (isValidId) return;
+    toast.error('User not found', { id: PROFILE_TOAST_ID });
+    navigate('/', { replace: true });
+  }, [isValidId, navigate]);
+
+  useEffect(() => {
+    if (!authUserId || !isValidId) return;
+    let ignore = false;
     dispatch(fetchProfile({ id, isOwn }))
       .unwrap()
-      .catch((error: { message: string; status?: number }) => {
-        toast.error(error.message);
-        if (error.status === 404) navigate('/', { replace: true });
+      .catch((error: ProfileError) => {
+        if (ignore) return;
+        if (error.status === 400 || error.status === 404) {
+          toast.error(error.message, { id: PROFILE_TOAST_ID });
+          navigate('/', { replace: true });
+        } else {
+          setLoadError({ id, message: error.message });
+        }
       });
     return () => {
+      ignore = true;
       dispatch(resetProfile());
     };
-  }, [authUserId, id, isOwn, dispatch, navigate]);
+  }, [authUserId, id, isValidId, isOwn, attempt, dispatch, navigate]);
 
-  // Deleting the last item on a page, or a too-high ?page=, goes back one page.
+  // Deleting the last item on a page, or a too-high ?page=, steps back. It runs only on a
+  // list loaded for the current tab and page, so stale data never moves the URL.
   useEffect(() => {
-    if (authUserId && !isListLoading && page > 1 && itemCount === 0) {
+    if (isListLoading || hasListError) return;
+    if (totalPages > 0 && page > totalPages) {
+      setSearchParams({ tab: tab.id, page: String(totalPages) }, { replace: true });
+    } else if (itemCount === 0 && page > 1) {
       setSearchParams({ tab: tab.id, page: String(page - 1) }, { replace: true });
     }
-  }, [authUserId, isListLoading, page, itemCount, tab.id, setSearchParams]);
+  }, [isListLoading, hasListError, totalPages, page, itemCount, tab.id, setSearchParams]);
+
+  const retryProfile = () => {
+    setLoadError(null);
+    setAttempt((value) => value + 1);
+  };
 
   const changeTab = (tabId: string) => setSearchParams({ tab: tabId, page: '1' });
   const changePage = (nextPage: number) => setSearchParams({ tab: tab.id, page: String(nextPage) });
@@ -154,6 +192,19 @@ export default function UserPage() {
       .catch((message: string) => toast.error(message));
   };
 
+  if (loadError?.id === id && !profile) {
+    return (
+      <section className={`container ${css.page}`}>
+        <div className={css.error} role="alert">
+          <p>{loadError.message}</p>
+          <button type="button" className={css.mainButton} onClick={retryProfile}>
+            Try again
+          </button>
+        </div>
+      </section>
+    );
+  }
+
   if (!authUser || !profile || isProfileLoading) {
     return <Loader />;
   }
@@ -219,7 +270,7 @@ export default function UserPage() {
             )}
           </div>
           {!isListLoading && (
-            <ListPagination page={page} totalPages={list.totalPages} onChange={changePage} />
+            <ListPagination page={page} totalPages={totalPages} onChange={changePage} />
           )}
         </div>
       </div>

@@ -99,3 +99,13 @@
 .mainButton:disabled {
   opacity: var(--hover-opacity);
 }
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 394px;
+  margin: 60px auto 0;
+  text-align: center;
+}

@@ -1,9 +1,11 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import axios from 'axios';
 import { authApi } from '../../services/auth.api';
 import { usersApi } from '../../services/users.service';
 import { AuthResponse, AuthUser, LoginPayload, RegisterPayload } from '../../types/api.types';
 import { extractApiErrorMessage } from '../../utils/error-message';
 import { tokenStorage } from '../../utils/token-storage';
+import type { ProfileError } from '../profile/profile-operations';
 
 export const registerUser = createAsyncThunk<
   AuthResponse,
@@ -41,14 +43,17 @@ export const logoutUser = createAsyncThunk<void, void>('auth/logout', async () =
   }
 });
 
-export const fetchCurrentUser = createAsyncThunk<AuthUser, void, { rejectValue: string }>(
+export const fetchCurrentUser = createAsyncThunk<AuthUser, void, { rejectValue: ProfileError }>(
   'auth/fetchCurrentUser',
   async (_, { rejectWithValue }) => {
     try {
       const { id, name, email, avatar } = await usersApi.getCurrent();
       return { id, name, email, avatar };
     } catch (error) {
-      return rejectWithValue(extractApiErrorMessage(error, 'Failed to load current user'));
+      return rejectWithValue({
+        message: extractApiErrorMessage(error, 'Failed to load current user'),
+        status: axios.isAxiosError(error) ? error.response?.status : undefined,
+      });
     }
   },
 );

@@ -24,7 +24,12 @@ interface UseProfileListParams {
   enabled: boolean;
 }
 
-async function loadList({ userId, tab, page, isOwn }: UseProfileListParams): Promise<ListData> {
+async function loadList({
+  userId,
+  tab,
+  page,
+  isOwn,
+}: Omit<UseProfileListParams, 'enabled'>): Promise<ListData> {
   const limit = tab.pageSize;
   switch (tab.id) {
     case 'recipes': {
@@ -48,40 +53,58 @@ async function loadList({ userId, tab, page, isOwn }: UseProfileListParams): Pro
   }
 }
 
+interface LoadedList {
+  /** Key of the request this data belongs to; null before the first load. */
+  key: string | null;
+  data: ListData;
+  hasError: boolean;
+}
+
+const INITIAL: LoadedList = { key: null, data: EMPTY, hasError: false };
+
 export function useProfileList({ userId, tab, page, isOwn, enabled }: UseProfileListParams) {
-  const [data, setData] = useState<ListData>(EMPTY);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loaded, setLoaded] = useState<LoadedList>(INITIAL);
   const [version, setVersion] = useState(0);
+  const currentKey = `${userId}|${tab.id}|${page}|${isOwn}|${version}`;
 
   useEffect(() => {
     if (!enabled) return;
     let ignore = false;
-    setIsLoading(true);
-    loadList({ userId, tab, page, isOwn, enabled })
-      .then((result) => {
-        if (!ignore) setData(result);
+    loadList({ userId, tab, page, isOwn })
+      .then((data) => {
+        if (!ignore) setLoaded({ key: currentKey, data, hasError: false });
       })
       .catch((error: unknown) => {
         if (ignore) return;
-        setData(EMPTY);
+        setLoaded({ key: currentKey, data: EMPTY, hasError: true });
         toast.error(extractApiErrorMessage(error, 'Failed to load the list'));
-      })
-      .finally(() => {
-        if (!ignore) setIsLoading(false);
       });
     return () => {
       ignore = true;
     };
-  }, [userId, tab, page, isOwn, enabled, version]);
+  }, [currentKey, userId, tab, page, isOwn, enabled]);
 
   const reload = useCallback(() => setVersion((value) => value + 1), []);
 
   const updateUser = useCallback((id: string, patch: Partial<FollowListItem>) => {
-    setData((current) => ({
+    setLoaded((current) => ({
       ...current,
-      users: current.users.map((user) => (user.id === id ? { ...user, ...patch } : user)),
+      data: {
+        ...current.data,
+        users: current.data.users.map((user) => (user.id === id ? { ...user, ...patch } : user)),
+      },
     }));
   }, []);
 
-  return { ...data, isLoading, reload, updateUser };
+  // Until the data matches the current request, report loading and hide the old list.
+  const isCurrent = enabled && loaded.key === currentKey;
+  const data = isCurrent ? loaded.data : EMPTY;
+
+  return {
+    ...data,
+    isLoading: !isCurrent,
+    hasError: isCurrent && loaded.hasError,
+    reload,
+    updateUser,
+  };
 }
