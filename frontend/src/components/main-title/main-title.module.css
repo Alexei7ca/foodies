@@ -1,0 +1,21 @@
+.title {
+  margin: 0;
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Home: Desktop_tablet/H1 — 90/90, white, centered */
+.hero {
+  font-size: var(--text-h1-size);
+  line-height: var(--text-h1-line);
+  text-align: center;
+  color: var(--color-white);
+}
+
+/* Profile / Add recipe: Desktop_tablet/H2 — 40/44, black */
+.page {
+  font-size: var(--text-h2-size);
+  line-height: var(--text-h2-line);
+  color: var(--color-main);
+}

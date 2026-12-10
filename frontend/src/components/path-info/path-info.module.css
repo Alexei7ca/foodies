@@ -1,0 +1,38 @@
+.path {
+  --path-font-size: 12px;
+  --path-line-height: 18px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--path-font-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--path-line-height);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.link,
+.separator {
+  color: var(--color-gray);
+}
+
+.link {
+  transition: color var(--transition-base);
+}
+
+.link:hover {
+  color: var(--color-main);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.current {
+  color: var(--color-main);
+}
