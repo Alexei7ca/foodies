@@ -5,13 +5,10 @@ import { useAppDispatch } from '../../../hooks/redux-hooks';
 import { openAuthModal } from '../../../redux/ui/ui-slice';
 import css from './user-bar.module.css';
 import { Icon } from '../../icon/icon.tsx';
+import type { UserData } from '../header/header.tsx';
 
 interface UserBarProps {
-  user: {
-    id: string;
-    name: string;
-    avatar: string | null;
-  };
+  user: UserData;
 }
 
 const UserBar = ({ user }: UserBarProps) => {
