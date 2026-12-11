@@ -3,6 +3,36 @@ import { z } from 'zod';
 
 extendZodWithOpenApi(z);
 
+const profileIdentitySchema = z.object({
+  id: z.string(),
+  avatar: z.string().nullable(),
+  name: z.string(),
+  email: z.string().email(),
+});
+
+export const currentUserProfileSchema = profileIdentitySchema.extend({
+  recipesCount: z.number().int().nonnegative(),
+  favoritesCount: z.number().int().nonnegative(),
+  followersCount: z.number().int().nonnegative(),
+  followingCount: z.number().int().nonnegative(),
+});
+
+export const userProfileSchema = profileIdentitySchema.extend({
+  recipesCount: z.number().int().nonnegative(),
+  followersCount: z.number().int().nonnegative(),
+  isFollowing: z
+    .boolean()
+    .openapi({ description: 'Whether the authenticated viewer follows this user' }),
+});
+
+export const avatarUploadSchema = z.object({
+  avatar: z
+    .string()
+    .openapi({ format: 'binary', description: 'One JPEG, PNG or WebP image, at most 5 MB' }),
+});
+
+export const avatarResponseSchema = z.object({ avatar: z.string().url() });
+
 export const followRecipePreviewSchema = z.object({
   id: z.string(),
   title: z.string(),

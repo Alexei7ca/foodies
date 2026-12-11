@@ -111,6 +111,21 @@ curl -X POST http://localhost:3000/api/recipes \
 
 The category, area and ingredients are checked before the image is uploaded. If saving the recipe fails, the uploaded image is deleted again. Images are stored in Cloudinary as `foodies/recipes/<recipeId>`, so deleting a recipe also removes its uploaded image; seeded images are never touched.
 
+## User Profile API
+
+All three endpoints require `Authorization: Bearer <token>`.
+
+| Method | Path | Response (200) |
+| ------ | ---- | -------------- |
+| GET | `/api/users/current` | `id`, `avatar`, `name`, `email`, `recipesCount`, `favoritesCount`, `followersCount`, `followingCount` |
+| GET | `/api/users/:id` | `id`, `avatar`, `name`, `email`, `recipesCount`, `followersCount`, `isFollowing` |
+| PATCH | `/api/users/avatars` | `{ avatar: "https://..." }` |
+
+`isFollowing` describes whether the authenticated viewer follows the requested user.
+Malformed user ids return 400; unknown users return 404. Credentials are never included in profile responses.
+
+Avatar uploads use `multipart/form-data` with one file in the `avatar` field: JPEG, PNG or WebP, up to 5 MB. The caller is always the owner. Cloudinary credentials are required (503 if missing, 502 if the provider rejects the upload). Each upload gets a unique asset id; failed database writes trigger cleanup of the new image. After a successful update, the previous avatar is deleted only if it belongs to this user's managed Cloudinary avatar folder. Cleanup failures are logged without undoing a successful update.
+
 ## Testing
 
 ```bash
