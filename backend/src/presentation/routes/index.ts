@@ -35,6 +35,7 @@ export function createApiRouter(container: AppContainer): Router {
     '/users',
     createUserRouter({
       userController: container.controllers.user,
+      profileController: container.controllers.userProfile,
       authMiddleware: container.middlewares.auth,
     }),
   );
