@@ -2,8 +2,7 @@ import { useRef, useState, PointerEvent } from 'react';
 import clsx from 'clsx';
 import { useAppSelector } from '../../hooks/redux-hooks';
 import { selectTestimonials } from '../../redux/catalog/catalog-selectors';
-import SectionTitle from '../section-title';
-import SubTitle from '../sub-title';
+import { SectionTitle, SubTitle } from '../ui';
 import { Icon } from '../icon/icon.tsx';
 import css from './testimonials.module.css';
 
@@ -51,9 +50,10 @@ const Testimonials = () => {
   return (
     <section className={clsx('container', css.section)}>
       <div className={css.wrapper}>
-        <SubTitle className={css.subTitle} text="What our customer say" />
-        <SectionTitle className={css.sectionTitle} text="TESTIMONIALS" />
-
+        <div className={css.sectionHeader}>
+          <SubTitle>{'What our customer say'}</SubTitle>
+          <SectionTitle>{"TESTIMONIALS"}</SectionTitle>
+        </div>
         <div
           className={clsx(css.sliderArea, isDragging && css.grabbing)}
           onPointerDown={handlePointerDown}
@@ -93,7 +93,8 @@ const Testimonials = () => {
         )}
       </div>
     </section>
-  );
+  )
+    ;
 };
 
 export default Testimonials;

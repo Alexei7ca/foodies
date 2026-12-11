@@ -1,0 +1,142 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.info {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+
+  @media screen and (min-width: 768px) {
+    gap: 16px;
+  }
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  @media screen and (min-width: 768px) {
+    width: 85px;
+    height: 85px;
+  }
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 24px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+
+  @media screen and (min-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+.recipes {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-gray);
+}
+
+.follow {
+  margin-top: 4px;
+  padding: 7px 15px;
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius-lg);
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--color-main);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    color var(--transition-base);
+
+  @media screen and (min-width: 768px) {
+    padding: 9px 23px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.follow:hover {
+  border-color: var(--color-main);
+  background-color: var(--color-main);
+  color: var(--color-white);
+}
+
+.follow:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.thumbs {
+  display: none;
+
+  @media screen and (min-width: 768px) {
+    display: flex;
+    gap: 8px;
+  }
+
+  @media screen and (min-width: 1440px) {
+    gap: 12px;
+  }
+}
+
+.thumb {
+  display: block;
+  width: 75px;
+  height: 75px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background-color: var(--color-gray-muted);
+
+  @media screen and (min-width: 1440px) {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.open {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius-lg);
+  color: var(--color-main);
+  stroke: currentColor;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+
+  @media screen and (min-width: 768px) {
+    padding: 11px;
+  }
+}
+
+.open:hover {
+  background-color: var(--color-main);
+  color: var(--color-white);
+}

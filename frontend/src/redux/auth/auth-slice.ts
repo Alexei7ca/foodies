@@ -1,7 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { AuthUser } from '../../types/api.types';
 import { tokenStorage } from '../../utils/token-storage';
-import { loginUser, logoutUser, registerUser } from './auth-operations';
+import { fetchCurrentUser, loginUser, logoutUser, registerUser } from './auth-operations';
+import { updateAvatar } from '../profile/profile-operations';
 
 export interface AuthState {
   user: AuthUser | null;
@@ -21,6 +22,15 @@ const initialState: AuthState = {
   error: null,
 };
 
+function clearSession(state: AuthState) {
+  state.user = null;
+  state.token = null;
+  state.isLoggedIn = false;
+  state.isLoading = false;
+  state.error = null;
+  tokenStorage.clear();
+}
+
 const authSlice = createSlice({
   name: 'auth',
   initialState,
@@ -29,12 +39,7 @@ const authSlice = createSlice({
       state.error = null;
     },
     resetAuthState(state) {
-      state.user = null;
-      state.token = null;
-      state.isLoggedIn = false;
-      state.isLoading = false;
-      state.error = null;
-      tokenStorage.clear();
+      clearSession(state);
     },
   },
   extraReducers: (builder) => {
@@ -83,6 +88,17 @@ const authSlice = createSlice({
         state.isLoggedIn = false;
         state.isLoading = false;
         state.error = null;
+      })
+      .addCase(fetchCurrentUser.fulfilled, (state, action) => {
+        // A late response after logout must not sign the user back in.
+        if (state.token !== null) state.user = action.payload;
+      })
+      .addCase(fetchCurrentUser.rejected, (state, action) => {
+        // The stored token is expired or revoked: end the session.
+        if (action.payload?.status === 401) clearSession(state);
+      })
+      .addCase(updateAvatar.fulfilled, (state, action) => {
+        if (state.user) state.user.avatar = action.payload.avatar;
       });
   },
 });

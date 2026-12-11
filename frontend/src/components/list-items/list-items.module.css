@@ -1,0 +1,76 @@
+.empty {
+  max-width: 540px;
+  margin: 0 auto;
+  padding-block: 60px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+
+  @media screen and (min-width: 768px) {
+    padding-block: 100px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.recipes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media screen and (min-width: 768px) {
+    gap: 40px;
+  }
+}
+
+.users {
+  display: flex;
+  flex-direction: column;
+}
+
+.userItem {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--color-gray);
+
+  @media screen and (min-width: 768px) {
+    padding-block: 40px;
+  }
+}
+
+.userItem:first-child {
+  padding-top: 0;
+}
+
+.item {
+  animation: item-enter 400ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.fadeIn {
+  animation: fade-in 300ms ease-out both;
+}
+
+@keyframes item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .fadeIn {
+    animation: none;
+  }
+}

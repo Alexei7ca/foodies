@@ -1,0 +1,114 @@
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.image {
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background-color: var(--color-gray-muted);
+
+  @media screen and (min-width: 768px) {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: var(--font-weight-extrabold);
+  line-height: 24px;
+  text-transform: uppercase;
+
+  @media screen and (min-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+.description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+
+  @media screen and (min-width: 768px) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px;
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--color-main);
+  stroke: currentColor;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    color var(--transition-base);
+
+  @media screen and (min-width: 768px) {
+    padding: 12px;
+  }
+}
+
+.deleteButton {
+  display: flex;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--color-main);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.deleteIcon {
+  width: 36px;
+  height: 36px;
+
+  @media screen and (min-width: 768px) {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+.iconButton:hover,
+.deleteButton:hover {
+  border-color: var(--color-main);
+  background-color: var(--color-main);
+  color: var(--color-white);
+}
+
+.iconButton:disabled,
+.deleteButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

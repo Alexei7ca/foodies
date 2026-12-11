@@ -1,0 +1,25 @@
+.subtitle {
+  margin: 0;
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body-line);
+  letter-spacing: -0.02em;
+}
+
+.section {
+  /* Mobile mockup uses the light gray token; desktop switches to the dark text color. */
+  color: var(--color-gray);
+
+  @media screen and (min-width: 768px) {
+    color: var(--color-dark);
+  }
+}
+
+.hero {
+  max-width: 326px;
+  color: var(--color-white);
+
+  @media screen and (min-width: 768px) {
+    max-width: 577px;
+  }
+}
