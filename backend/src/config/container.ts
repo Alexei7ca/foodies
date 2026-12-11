@@ -1,5 +1,6 @@
 import { RequestHandler } from 'express';
 import { SignOptions } from 'jsonwebtoken';
+
 import { StorageService } from '../application/ports/storage-service.interface';
 import { AuthenticateTokenUseCase } from '../application/use-cases/auth/authenticate-token.use-case';
 import { LoginUseCase } from '../application/use-cases/auth/login.use-case';
@@ -23,6 +24,10 @@ import { FollowUserUseCase } from '../application/use-cases/follow/follow-user.u
 import { GetFollowersUseCase } from '../application/use-cases/follow/get-followers.use-case';
 import { GetFollowingUseCase } from '../application/use-cases/follow/get-following.use-case';
 import { UnfollowUserUseCase } from '../application/use-cases/follow/unfollow-user.use-case';
+import { GetCurrentUserUseCase } from '../application/use-cases/user/get-current-user.use-case';
+import { GetUserProfileUseCase } from '../application/use-cases/user/get-user-profile.use-case';
+import { UpdateAvatarUseCase } from '../application/use-cases/user/update-avatar.use-case';
+
 import { prismaClient } from '../infrastructure/database/prisma-client';
 import { PrismaCatalogRepository } from '../infrastructure/database/prisma-catalog.repository';
 import { PrismaFavoriteRepository } from '../infrastructure/database/prisma-favorite.repository';
@@ -35,16 +40,19 @@ import { BcryptPasswordHasher } from '../infrastructure/security/bcrypt-password
 import { HexIdGenerator } from '../infrastructure/security/hex-id-generator';
 import { JwtTokenService } from '../infrastructure/security/jwt-token-service';
 import { CloudinaryStorageService } from '../infrastructure/storage/cloudinary-storage.service';
+
 import { AuthController } from '../presentation/controllers/auth.controller';
 import { CatalogController } from '../presentation/controllers/catalog.controller';
 import { FavoriteController } from '../presentation/controllers/favorite.controller';
 import { UserController } from '../presentation/controllers/user.controller';
+import { UserProfileController } from '../presentation/controllers/user-profile.controller';
 import { HealthController } from '../presentation/controllers/health.controller';
 import { RecipeController } from '../presentation/controllers/recipe.controller';
 import {
   createAuthMiddleware,
   createOptionalAuthMiddleware,
 } from '../presentation/middlewares/auth.middleware';
+
 import { ENV } from './env';
 
 export interface AppContainer {
@@ -65,6 +73,7 @@ export interface AppContainer {
     recipe: RecipeController;
     favorite: FavoriteController;
     user: UserController;
+    userProfile: UserProfileController;
   };
 }
 
@@ -138,6 +147,15 @@ export function createContainer(overrides: ContainerOverrides = {}): AppContaine
   const followUserUseCase = new FollowUserUseCase(userRepository, followerRepository);
   const unfollowUserUseCase = new UnfollowUserUseCase(userRepository, followerRepository);
 
+  const getCurrentUserUseCase = new GetCurrentUserUseCase(userRepository);
+  const getUserProfileUseCase = new GetUserProfileUseCase(userRepository, followerRepository);
+  const updateAvatarUseCase = new UpdateAvatarUseCase(
+    userRepository,
+    storageService,
+    idGenerator,
+    logger,
+  );
+
   // Presentation middlewares & controllers
   const authMiddleware = createAuthMiddleware(authenticateTokenUseCase);
   const optionalAuthMiddleware = createOptionalAuthMiddleware(authenticateTokenUseCase);
@@ -163,6 +181,12 @@ export function createContainer(overrides: ContainerOverrides = {}): AppContaine
     unfollowUserUseCase,
   );
 
+  const userProfileController = new UserProfileController(
+    getCurrentUserUseCase,
+    getUserProfileUseCase,
+    updateAvatarUseCase,
+  );
+
   return {
     services: {
       passwordHasher,
@@ -181,6 +205,7 @@ export function createContainer(overrides: ContainerOverrides = {}): AppContaine
       recipe: recipeController,
       favorite: favoriteController,
       user: followController,
+      userProfile: userProfileController,
     },
   };
 }
