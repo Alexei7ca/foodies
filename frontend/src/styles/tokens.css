@@ -36,6 +36,10 @@
   /* Hover*/
   --hover-opacity: 0.8;
 
+  /* Stacking */
+  --z-menu: 1000;
+  --z-modal: 1100;
+
   /* Breakpoints Reference:
    * Mobile: fluid 320px -> adaptive 375px
    * Tablet: 768px

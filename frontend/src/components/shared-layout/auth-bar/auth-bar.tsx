@@ -1,39 +1,27 @@
-import css from './auth-bar.module.css';
-import { useState } from 'react';
 import clsx from 'clsx';
+import { useAppDispatch, useAppSelector } from '../../../hooks/redux-hooks';
+import { selectActiveAuthModal } from '../../../redux/ui/ui-selectors';
+import { openAuthModal } from '../../../redux/ui/ui-slice';
+import css from './auth-bar.module.css';
 
-interface AuthBarProps {
-  onOpenSignIn: () => void;
-  onOpenSignUp: () => void;
-}
-
-const AuthBar = ({ onOpenSignIn, onOpenSignUp }: AuthBarProps) => {
-  const [activeBtn, setActiveBtn] = useState<'signin' | 'signup'>('signup');
-
-  const handleSignInClick = () => {
-    setActiveBtn('signin');
-    onOpenSignIn();
-  };
-
-  const handleSignUpClick = () => {
-    setActiveBtn('signup');
-    onOpenSignUp();
-  };
+const AuthBar = () => {
+  const dispatch = useAppDispatch();
+  const active = useAppSelector(selectActiveAuthModal);
 
   return (
     <div className={css.authBar}>
       <button
         type="button"
-        className={clsx(css.signInBtn, activeBtn === 'signin' && css.active)}
-        onClick={handleSignInClick}
+        className={clsx(css.signInBtn, active === 'signIn' && css.active)}
+        onClick={() => dispatch(openAuthModal('signIn'))}
       >
         Sign in
       </button>
 
       <button
         type="button"
-        className={clsx(css.signUpBtn, activeBtn === 'signup' && css.active)}
-        onClick={handleSignUpClick}
+        className={clsx(css.signUpBtn, active === 'signUp' && css.active)}
+        onClick={() => dispatch(openAuthModal('signUp'))}
       >
         Sign up
       </button>

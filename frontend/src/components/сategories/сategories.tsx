@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
 import clsx from 'clsx';
-import SectionTitle from '../section-title';
+import { SectionTitle, SubTitle } from '../ui';
 import CategoryCard from '../category-card';
-import SubTitle from '../sub-title';
 import css from './сategories.module.css';
 import { useAppSelector } from '../../hooks/redux-hooks.ts';
 import { selectCategories } from '../../redux/catalog/catalog-selectors.ts';
@@ -69,8 +68,10 @@ const Categories = ({ onSelectCategory }: CategoriesProps) => {
 
   return (
     <section className={clsx('container', css.wrapper)}>
-      <SectionTitle text="categories" />
-      <SubTitle text="Discover a limitless world of culinary possibilities and enjoy exquisite recipes that combine taste, style and the warm atmosphere of the kitchen." />
+      <div className={css.sectionHeader}>
+        <SectionTitle>{"CATEGORIES"}</SectionTitle>
+        <SubTitle>{'Discover a limitless world of culinary possibilities and enjoy exquisite recipes that combine taste, style and the warm atmosphere of the kitchen.'}</SubTitle>
+      </div>
 
       <ul className={css.grid}>
         {visibleCategories.map((category) => (

@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AuthModals } from './components/auth-modals/auth-modals';
 import { PrivateRoute } from './components/private-route/private-route';
 import { SharedLayout } from './components/shared-layout/shared-layout';
 
@@ -15,6 +16,7 @@ export function App() {
   return (
     <BrowserRouter basename={ROUTER_BASENAME}>
       <Toaster position="top-right" />
+      <AuthModals />
       <Routes>
         <Route path="/" element={<SharedLayout />}>
           <Route index element={<HomePage />} />
