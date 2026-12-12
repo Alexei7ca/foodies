@@ -18,7 +18,7 @@ export const fetchCategories = createAsyncThunk<
     }
   },
   {
-    condition: (_, { getState }) => getState().catalog.areas.length === 0,
+    condition: (_, { getState }) => getState().catalog.categories.length === 0,
   },
 );
 
