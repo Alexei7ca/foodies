@@ -1,0 +1,102 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-main);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: var(--font-weight-extrabold);
+  text-transform: uppercase;
+
+  @media screen and (min-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media screen and (min-width: 768px) {
+    gap: 20px;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 152px;
+
+  @media screen and (min-width: 768px) {
+    gap: 14px;
+    width: 178px;
+  }
+}
+
+.imageBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 75px;
+  height: 75px;
+  border: 1px solid var(--color-gray);
+  border-radius: 15px;
+
+  @media screen and (min-width: 768px) {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+.image {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+
+  @media screen and (min-width: 768px) {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  @media screen and (min-width: 768px) {
+    gap: 4px;
+  }
+}
+
+.name,
+.measure {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--font-weight-medium);
+
+  @media screen and (min-width: 768px) {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+.name {
+  color: var(--color-main);
+}
+
+.measure {
+  color: var(--color-gray);
+}

@@ -5,6 +5,8 @@ import {
   GetRecipesParams,
   IngredientItem,
   ListResponse,
+  RecipeDetails,
+  RecipeItem,
   RecipesResponse,
   TestimonialItem,
 } from '../types/api.types';
@@ -45,5 +47,16 @@ export const catalogApi = {
 
   async removeFromFavorites(id: string): Promise<void> {
     await apiClient.delete(`/recipes/${id}/favorites`);
+  },
+  async getRecipeById(id: string): Promise<RecipeDetails> {
+    const { data } = await apiClient.get<RecipeDetails>(`/recipes/${id}`);
+    return data;
+  },
+
+  async getPopularRecipes(limit = 4): Promise<RecipeItem[]> {
+    const { data } = await apiClient.get<ListResponse<RecipeItem>>('/recipes/popular', {
+      params: { limit },
+    });
+    return data.items;
   },
 };
